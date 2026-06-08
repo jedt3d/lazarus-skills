@@ -70,7 +70,74 @@ You can override the target OS, CPU, and GUI widgetset from the command line:
   lazbuild.exe --os=win64 --cpu=x86_64 --ws=win32 path\to\project.lpi
   ```
 
-### 5. Automated Build Script Example (Windows batch) / ตัวอย่างสคริปต์คอมไพล์อัตโนมัติ
+### 5. macOS project builds and signing / การคอมไพล์และเซ็นแอปบน macOS
+
+On macOS Apple Silicon, Lazarus Cocoa projects normally write build output to a
+target-specific folder such as `lib/aarch64-darwin`. When checking a set of
+examples, discover the projects first instead of building only the visible or
+most familiar one:
+
+```bash
+find ex_* -maxdepth 1 -name '*.lpi' -print | sort
+```
+
+Then force-build each project with the Lazarus and primary config path you intend
+to use:
+
+```bash
+export PATH="/Users/worajedt/LazarusFPC/fpc/bin:/Users/worajedt/LazarusFPC/lazarus-4.6.0/source:$PATH"
+
+for project in $(find ex_* -maxdepth 1 -name '*.lpi' -print | sort); do
+  lazbuild \
+    --lazarusdir=/Users/worajedt/LazarusFPC/lazarus-4.6.0/source \
+    --pcp=/Users/worajedt/.lazarus \
+    -B "$project"
+done
+```
+
+For recent macOS/Xcode toolchains, Cocoa LCL projects may need the classic linker
+workaround. Prefer a project response file so the option only applies on macOS:
+
+```text
+#ifdef darwin
+-k-ld_classic
+#endif
+```
+
+Reference it from the project custom options, for example
+`@../macos-linker.cfg`. This avoids forcing Linux or Windows builds to see a
+macOS-only linker flag.
+
+After building, verify the actual executables rather than relying on a successful
+console message:
+
+```bash
+find ex_* -path '*/lib/aarch64-darwin/*' \
+  -type f -perm -111 ! -name 'ppaslink.sh' -print | sort
+```
+
+Lazarus also creates `.app` bundles for Cocoa GUI projects. The bundle entry
+`Contents/MacOS/<AppName>` may be a symlink back to the outer executable. Apple
+`codesign` rejects that shape for the main executable, so replace the symlink
+with a regular copy before signing:
+
+```bash
+app="ex_simple/lib/aarch64-darwin/SimpleApp.app"
+bin="ex_simple/lib/aarch64-darwin/SimpleApp"
+
+codesign --force --sign - "$bin"
+rm -f "$app/Contents/MacOS/SimpleApp"
+cp -p "$bin" "$app/Contents/MacOS/SimpleApp"
+chmod 755 "$app/Contents/MacOS/SimpleApp"
+codesign --force --deep --sign - "$app"
+codesign --verify --strict --verbose=2 "$bin"
+codesign --verify --deep --strict --verbose=2 "$app"
+```
+
+The `--sign -` form creates an ad hoc signature. That is enough for local
+developer testing, but it is not a notarized Developer ID release signature.
+
+### 6. Automated Build Script Example (Windows batch) / ตัวอย่างสคริปต์คอมไพล์อัตโนมัติ
 Create a `build.bat` file in your repository:
 
 ```batch
@@ -100,10 +167,21 @@ if errorlevel 1 (
   ```cmd
   lazbuild.exe --add-package path\to\mypackage.lpk
   ```
+- **Package Link Registration**: When registering a package link with
+  `lazbuild`, pass the path as the next argument:
+  ```bash
+  lazbuild --add-package-link /absolute/path/to/mypackage.lpk
+  ```
+  Do not assume every lazbuild option accepts the `--option=value` form.
 - **Primary Config Path**: By default, `lazbuild` reads compiler settings from the active user's local AppData. In automated CI environments (like GitHub Actions), specify a temporary config directory using the `--pcp` (Primary Config Path) flag:
   ```cmd
   lazbuild.exe --pcp=C:\temp_config --build-mode=Release project.lpi
   ```
+- **Working Copy Confusion**: When two copies of a project exist, build and
+  inspect the same path. In the local JGD Forms Layout work, the non-git folder
+  `/Users/worajedt/LazarusFPC/jgd-form-layout` and the Git checkout
+  `/Users/worajedt/LazarusFPC/lazarus-jgd-form-layout-repo` had separate build
+  outputs. Seeing an executable in one did not prove the other had been built.
 
 ## Expected Output / ผลลัพธ์ที่คาดหวัง
 A compiled executable file generated in the target directory (e.g., `lib\x86_64-win64\MyProject.exe`) without errors, confirmed by a success code in the shell.

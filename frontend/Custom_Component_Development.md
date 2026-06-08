@@ -157,6 +157,24 @@ end.
 - **Design-time vs Run-time state**: While designing inside the IDE, the code of the component is actively running. Ensure your paint method handles null parameters or empty states gracefully, otherwise it can cause the IDE to crash or draw incorrectly.
 - **Published Properties Types**: Properties appearing in the Object Inspector must be of basic types, enums, sets, classes inheriting from `TPersistent`, or subcomponents. Standard records cannot be published.
 - **Rebuilding IDE**: Lazarus is statically compiled. Adding a designtime package requires compiling a new IDE executable (`lazarus.exe`). Be sure you have write access to the Lazarus directory or compile a user-level IDE.
+- **Package Compile vs IDE Link**: Treat these as two different checks. A package
+  can compile cleanly and still fail when Lazarus rebuilds the IDE with that
+  package installed. On recent macOS/Xcode Cocoa builds, the IDE relink can fail
+  with `ld: malformed method list atom ... cocoawsextctrls.o`. In that case,
+  first try rebuilding the IDE with the macOS linker workaround
+  `lazbuild --build-ide=-k-ld_classic` before changing the component source.
+  For repeatable project builds, keep the workaround in a target-scoped response
+  file:
+  ```text
+  #ifdef darwin
+  -k-ld_classic
+  #endif
+  ```
+- **Register the Package Path You Actually Build**: When multiple working copies
+  exist, verify the package link points to the same checkout you are editing.
+  `lazbuild --add-package-link /absolute/path/to/package.lpk` registers a package
+  link; the package path is passed as the next argument, not necessarily with an
+  equals form.
 - **Runtime Class Registration / การลงทะเบียนคลาสขณะทำงาน**: Any custom component placed on a form in the visual designer must be registered with the FPC streaming system at runtime using `RegisterClass(TMyComponent)` inside the unit's `initialization` block. If omitted, the compiled binary will crash at startup with `EClassNotFound: Class "TMyComponent" not found` when loading the form's `.lfm` resource.
 - **TCustom vs Concrete Class Inheritance / การสืบทอดจากคลาส Custom หรือคลาสจริง**: Inheriting from `TCustomPanel` or `TCustomControl` hides all standard properties (declaring them `protected`). If you use standard properties like `BevelOuter`, `TabOrder`, or `ParentBackground` in the LFM without explicitly publishing them, the loader crashes with `Unknown property X`. Inheriting from concrete classes (like `TPanel` or `TEdit`) automatically publishes all standard properties.
 
