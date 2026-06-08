@@ -48,6 +48,12 @@
     "tags": ["lcl", "gui", "forms", "lifecycle", "dpi", "scaling", "resources", "pascal"]
   },
   {
+    "id": "High_DPI_Management",
+    "name": "High DPI Management / การจัดการระบบ High-DPI",
+    "category": "frontend",
+    "tags": ["dpi", "scaling", "high-dpi", "per-monitor", "manifest", "canvas", "pascal"]
+  },
+  {
     "id": "Custom_Component_Development",
     "name": "Custom Component Development / การพัฒนาคอมโพเนนต์",
     "category": "frontend",
