@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lazarus & Free Pascal Skills Assessment & Optimization Report</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(22, 30, 49, 0.7);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --accent-color: #3b82f6;
+            --accent-glow: rgba(59, 130, 246, 0.3);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --badge-bg: rgba(59, 130, 246, 0.15);
+            --badge-text: #60a5fa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Outfit', 'Sarabun', sans-serif;
+            line-height: 1.6;
+            padding: 40px 20px;
+            background-image: radial-gradient(circle at 10% 20%, rgba(20, 30, 60, 0.4) 0%, transparent 40%),
+                              radial-gradient(circle at 90% 80%, rgba(30, 50, 90, 0.3) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 40px;
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #60a5fa, #3b82f6, #1d4ed8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        h2.subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            margin-bottom: 25px;
+        }
+
+        .intro-box {
+            background: rgba(59, 130, 246, 0.05);
+            border-left: 4px solid var(--accent-color);
+            padding: 20px;
+            border-radius: 0 12px 12px 0;
+            text-align: left;
+            margin-top: 30px;
+            font-size: 0.95rem;
+            color: #d1d5db;
+        }
+
+        .intro-box h3 {
+            margin-bottom: 10px;
+            color: #60a5fa;
+        }
+
+        .intro-box ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        .intro-box li {
+            margin-bottom: 6px;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 50px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 10px 18px;
+            border-radius: 30px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            font-size: 0.875rem;
+        }
+
+        nav a:hover {
+            color: var(--text-main);
+            background: var(--badge-bg);
+            border-color: var(--accent-color);
+            box-shadow: 0 0 10px var(--accent-glow);
+            transform: translateY(-2px);
+        }
+
+        .category-section {
+            margin-bottom: 70px;
+            scroll-margin-top: 20px;
+        }
+
+        .category-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            color: #60a5fa;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(59, 130, 246, 0.3);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .skill-card:hover::before {
+            opacity: 1;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .skill-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .skill-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-style: italic;
+            border-left: 2px solid rgba(255, 255, 255, 0.1);
+            padding-left: 10px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        @media (min-width: 768px) {
+            .info-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .info-block {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .info-block h4 {
+            font-size: 0.95rem;
+            color: #60a5fa;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .info-block p, .info-block li {
+            font-size: 0.875rem;
+            color: #d1d5db;
+        }
+
+        .info-block ul {
+            padding-left: 15px;
+        }
+
+        .prompt-block {
+            background: rgba(0, 0, 0, 0.3) !important;
+            border: 1px solid rgba(59, 130, 246, 0.15) !important;
+        }
+
+        .prompt-block h4 {
+            color: #3b82f6;
+        }
+
+        .prompt-code {
+            font-family: 'Courier New', Courier, monospace;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 8px;
+            white-space: pre-wrap;
+            color: #a7f3d0;
+            font-size: 0.8rem !important;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .perf-metrics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .metric-badge {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .metric-badge strong {
+            color: #3b82f6;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 80px;
+            padding: 30px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Lazarus & Free Pascal Skills Optimization Report</h1>
+            <h2 class="subtitle">รายงานการประเมินและการปรับปรุงทักษะเพื่อเพิ่มประสิทธิภาพหน่วยความจำ ความแม่นยำ และความเร็วสูงสุด</h2>
+            
+            <div class="intro-box">
+                <h3>🤖 Gemini & Anti-Gravity Optimization Framework</h3>
+                <p>รายงานฉบับนี้เป็นผลลัพธ์จากการวิเคราะห์โครงสร้างทักษะทั้งหมด 23 ทักษะ โดยประยุกต์ใช้ทักษะการทำงานของปัญญาประดิษฐ์เพื่อพัฒนาซอฟต์แวร์เดสก์ท็อปปาสคาลบนระบบ Windows ให้เกิดประสิทธิภาพสูงสุด (Token, Speed, and Accuracy):</p>
+                <ul>
+                    <li><strong>Context Minimization (ลดปริมาณ Token)</strong>: เขียนโค้ดสัญลักษณ์ของอินเทอร์เฟซ (Interface Contract) ให้สั้น กระชับ และตรงประเด็นเพื่อไม่ให้โมเดลอ่านโค้ดซ้ำซ้อนใน Context Window</li>
+                    <li><strong>Compiler-Driven Prompting (ความแม่นยำสูงสุด)</strong>: ใส่ชุดคำสั่งตรวจสอบของคอมไพเลอร์ FPC (Directives, heaptrc) ใน Prompting Guidelines เพื่อบังคับให้คอมไพเลอร์ใน Windows ทำการตรวจสอบโค้ดแบบเข้มงวด ลดการเดาสุ่ม</li>
+                    <li><strong>Model Tiering (ความประหยัดและความเร็ว)</strong>: แยกแยะโมเดลที่แนะนำตามความเหมาะสมของประเภททักษะ โดยแนะนำรุ่นประหยัด (Gemini 1.5/2.0 Flash) สำหรับงานพื้นฐาน และใช้รุ่นประมวลผลสูง (Gemini 1.5/2.0 Pro) สำหรับงานสถาปัตยกรรมและการปรับปรุงโค้ดที่ซับซ้อน</li>
+                </ul>
+            </div>
+        </header>
+
+        <nav>
+            <a href="#ai_engineering">AI Engineering (วิศวกรรมปัญญาประดิษฐ์)</a>
+            <a href="#architecture">Architecture (สถาปัตยกรรมซอฟต์แวร์)</a>
+            <a href="#backend">Backend (การพัฒนาส่วนควบคุมระบบและฐานข้อมูล)</a>
+            <a href="#frontend">Frontend (การพัฒนาส่วนติดต่อผู้ใช้เดสก์ท็อป - LCL)</a>
+            <a href="#code_management">Code Management (การบริหารจัดการโค้ด)</a>
+            <a href="#devops">DevOps (การนำส่งซอฟต์แวร์และคอมไพล์อัตโนมัติ)</a>
+            <a href="#documentation">Documentation (การทำเอกสารประกอบ)</a>
+            <a href="#security">Security (ความปลอดภัย)</a>
+            <a href="#testing">Testing (การทดสอบ)</a>
+        </nav>
+
+        <main>
+            <section class="category-section" id="ai_engineering">
+                <h2 class="category-title">AI Engineering (วิศวกรรมปัญญาประดิษฐ์)</h2>
+                <div class="skills-grid">
+                    <article class="skill-card">
+                        <div class="skill-header">
+                            <h3 class="skill-title">AI API Integration / การเชื่อมต่อบริการ AI</h3>
+                        </div>
+                        <p class="skill-desc">Integrating Large Language Model (LLM) APIs (OpenAI, Gemini, Ollama) into Free Pascal applications using TFPHTTPClient and the fpjson/jsonparser parsing units. / การเชื่อมโยงสตรีมข้อมูลผ่าน LLM Web API (OpenAI, Gemini, Ollama) เข้าสู่แอปพลิเคชันปาสคาล โดยใช้ TFPHTTPClient และชุดคำสั่งวิเคราะห์ JSON (fpjson/jsonparser)</p>
+                        <div class="info-grid">
+                            <div class="info-block">
+                                <h4>Purpose & When to Use / วัตถุประสงค์และกรณีที่นำไปใช้</h4>
+                                <p><strong>Purpose:</strong> To connect Lazarus desktop applications with cloud or local AI services, construct HTTP POST requests with appropriate headers, and parse complex JSON response tokens safely.
+
+เพื่อเชื่อมต่อโปรแกรมเดสก์ท็อปปาสคาลเข้ากับบริการ AI ทั้งระดับคลาวด์และระดับเครื่องโลคัล (Ollama) เรียนรู้วิธีตั้งค่าหัวรับส่งข้อมูล HTTP POST การกำหนดพารามิเตอร์ และการแยกแยะคำตอบแบบ JSON กลับมาประมวลผล</p><br>
+                                <p><strong>When to Use:</strong> - When adding generative AI features (e.g. text completion, code generation, chatbots) to a desktop GUI app.
+- When querying local offline LLMs (via Ollama) from Windows background services.
+- เมื่อต้องการเพิ่มระบบช่วยคิดสร้างสรรค์ข้อมูล (Generative AI), ระบบถามตอบ (Chatbot) เข้าสู่โปรแกรมเดสก์ท็อป
+- เมื่อต้องการส่งคำสั่งหาเครื่องแม่ข่าย AI ท้องถิ่น (Ollama) ผ่านโปรแกรมวินโดวส์เซอร์วิสเบื้องหลัง</p>
+                            </div>
+                            <div class="info-block">
+                                <h4>Gemini Model Recommendation / คำแนะนำโมเดล Gemini</h4>
+                                <p>- **Gemini 1.5 Flash / Gemini 2.0 Flash**: Ideal for generating simple HTTP call wrapper code, standard JSON payloads, and basic data-mapping models.
+- **Gemini 1.5 Pro / Gemini 2.0 Pro**: Recommended for writing complex streaming-response token handlings, SSE (Server-Sent Events) chunk parsers, or robust background threading queues.</p>
+                            </div>
+                            <div class="info-block prompt-block">
+                                <h4>Prompting Guidelines / ตัวอย่างสคริปต์คำถามนำร่อง</h4>
+                                <div class="prompt-code">Use this prompt to ask Gemini to generate code for calling LLMs in Lazarus:
+
+Please write an Object Pascal class using TFPHTTPClient to connect to the [Gemini/OpenAI/Ollama] API. 
+Ensure that:
+1. It uses {$mode objfpc}{$H+} and performs JSON parsing with fpjson and jsonparser.
+2. Implement error handling to catch network timeouts and parse API error JSON responses.
+3. Include a TThread wrapper example so it does not block the Lazarus LCL GUI thread.</div>
+                            </div>
+                            <div class="info-block">
+                                <h4>Verification & Validation / วิธีการทดสอบความถูกต้อง</h4>
+                                <p>To verify correct JSON payload mapping and response parsing:
+1. Compile a console test app linking your AI service unit.
+2. Inject a mock JSON string representing the API response into your parser helper, and assert that the correct text content is extracted.
+3. Run the app on Windows and check that OpenSSL DLLs are loaded successfully.</p>
+                            </div>
+                        </div>
+                        <div class="perf-metrics">
+                            <span class="metric-badge">Memory Usage: <strong>Low (1,500 - 2,500 Tokens)</strong></span>
+                            <span class="metric-badge">Speed Index: <strong>Fastest (Sub-second / 1-2 seconds with Flash)</strong></span>
+                            <span class="metric-badge">Accuracy: <strong>High (Syntax validation checks)</strong></span>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="category-section" id="architecture">
+                <h2 class="category-title">Architecture (สถาปัตยกรรมซอฟต์แวร์)</h2>
+                <div class="skills-grid">
+                    <article class="skill-card">
+                        <div class="skill-header">
+                            <h3 class="skill-title">Clean Architecture in Object Pascal / คลีนอาร์คิเทกเจอร์ในอ็อบเจกต์ปาสคาล</h3>
+                        </div>
+                        <p class="skill-desc">Designing decoupled, testable, and maintainable Object Pascal applications by separating business logic from the Lazarus LCL GUI and databases. / การออกแบบแอปพลิเคชัน Object Pascal ที่แยกส่วน ทดสอบง่าย และบำรุงรักษาง่าย โดยแยกตรรกะทางธุรกิจออกจาก GUI (LCL) และฐานข้อมูล</p>
+                        <div class="info-grid">
+                            <div class="info-block">
+                                <h4>Purpose & When to Use / วัตถุประสงค์และกรณีที่นำไปใช้</h4>
+                                <p><strong>Purpose:</strong> To decouple core business logic from LCL visual components, databases, and external libraries. This enables easy unit testing, makes the codebase highly maintainable, and allows changing frontend (e.g., LCL GUI to Console or Web) or backend (e.g., SQLite to PostgreSQL) without rewriting core logic.
+
+เพื่อแยกตรรกะทางธุรกิจหลักออกจากหน้าต่างควบคุม GUI (LCL), ฐานข้อมูล และไลบรารีภายนอก ช่วยให้ทำการทดสอบยูนิต (Unit Test) ได้ง่าย ทำให้โค้ดบำรุงรักษาได้ง่าย และทำให้สามารถเปลี่ยนเฟรนด์เอนด์ (เช่นจาก GUI เป็น Console/Web) หรือแบ็กเอนด์ (เช่น SQLite เป็น PostgreSQL) ได้โดยไม่ต้องเขียนตรรกะหลักใหม่</p><br>
+                                <p><strong>When to Use:</strong> - When building medium-to-large Lazarus enterprise desktop applications.
+- When you need to run automated unit tests (using FPCUnit) on business logic without spawning visual GUI forms.
+- When the application needs to support multiple database engines or might migrate its data store in the future.
+- เมื่อสร้างแอปพลิเคชันเดสก์ท็อปขนาดกลางถึงใหญ่ใน Lazarus
+- เมื่อต้องการรันยูนิตเทสอัตโนมัติ (ด้วย FPCUnit) บนตรรกะธุรกิจหลักโดยไม่ต้องเปิดหน้าต่าง GUI
+- เมื่อแอปพลิเคชันต้องการรองรับฐานข้อมูลหลายประเภท หรืออาจเปลี่ยนฐานข้อมูลในอนาคต</p>
+                            </div>
+                            <div class="info-block">
+                                <h4>Gemini Model Recommendation / คำแนะนำโมเดล Gemini</h4>
+                                <p>- **Gemini 1.5 Pro / Gemini 2.0 Pro**: Required to plan clean boundaries, draw design pattern classes, and configure proper inversion of control.
+- **Gemini 1.5 Flash / Gemini 2.0 Flash**: Use for generating simple data repositories (e.g. SQLite connection implementations) once the interfaces are established.</p>
+                            </div>
+                            <div class="info-block prompt-block">
+                                <h4>Prompting Guidelines / ตัวอย่างสคริปต์คำถามนำร่อง</h4>
+                                <div class="prompt-code">Use this prompt to separate business logic from Lazarus Forms:
+
+Please refactor the following Lazarus form unit into a Clean Architecture model.
+Identify the core domain rules and extract them into a separate domain class with NO LCL references.
+Provide an interface for database access (Repository pattern) and show how to inject it into the Use Case.</div>
+                            </div>
+                            <div class="info-block">
+                                <h4>Verification & Validation / วิธีการทดสอบความถูกต้อง</h4>
+                                <p>Validate that your business logic has no visual GUI dependencies:
+1. Create an FPCUnit test case that instantiates the Use Case object directly.
+2. Pass a mock database gateway that returns fixed entities in-memory.
+3. Verify that all rules (validation, math calculations) execute correctly and can be tested without launching any Windows Form GUI.</p>
+                            </div>
+                        </div>
+                        <div class="perf-metrics">
+                            <span class="metric-badge">Memory Usage: <strong>Medium (3,000 - 5,000 Tokens)</strong></span>
+                            <span class="metric-badge">Speed Index: <strong>Medium (Reasoning required, 3-5 seconds)</strong></span>
+                            <span class="metric-badge">Accuracy: <strong>Highest (Using Gemini 1.5/2.0 Pro)</strong></span>
+                        </div>
+                    </article>
+                    <article class="skill-card">
+                        <div class="skill-header">
+                            <h3 class="skill-title">Design Patterns in Object Pascal / ดีไซน์แพทเทิร์นในอ็อบเจกต์ปาสคาล</h3>
+                        </div>
+                        <p class="skill-desc">Implementing classic Gang of Four (GoF) design patterns using the object-oriented features of Free Pascal (classes, interfaces, generics). / การออกแบบและสร้างรูปแบบดีไซน์แพทเทิร์นยอดนิยม (GoF) โดยใช้ฟีเจอร์เชิงวัตถุของ Free Pascal เช่น คลาส, อินเตอร์เฟส และเจเนอริก</p>
+                        <div class="info-grid">
+                            <div class="info-block">
+                                <h4>Purpose & When to Use / วัตถุประสงค์และกรณีที่นำไปใช้</h4>
+                                <p><strong>Purpose:</strong> To structure code logic using proven design patterns tailored for Object Pascal. This improves reuse, readability, and testability of complex Lazarus software components.
+
+เพื่อกำหนดโครงสร้างโค้ดด้วยรูปแบบที่ผ่านการทดสอบมาอย่างดีในการเขียนโปรแกรมเชิงวัตถุด้วยภาษาปาสคาล ซึ่งช่วยให้ส่วนประกอบซอฟต์แวร์นำกลับมาใช้ใหม่ได้ง่ายขึ้น อ่านเข้าใจง่าย และง่ายต่อการเขียนทดสอบ</p><br>
+                                <p><strong>When to Use:</strong> - **Singleton**: When a single global instance manages shared resources (e.g., config manager, database pool, logger).
+- **Observer**: When a state change in one object requires updating other components (common in desktop UI and event systems).
+- **Strategy**: When you have multiple algorithms for a task and want to swap them dynamically at runtime (e.g., encryption algorithms, sorting, report formatting).
+- **Factory Method**: When you need to create objects without specifying the exact class to be created.
+
+- **Singleton**: เมื่อคุณต้องการให้มีคลาสเพียงตัวเดียวทำหน้าที่ควบคุมทรัพยากรร่วม (เช่น Config, Logger, หรือ DB Pool)
+- **Observer**: เมื่อการเปลี่ยนแปลงสถานะของอ็อบเจกต์หนึ่งส่งผลต่อส่วนอื่น (เช่นระบบ UI หรือ Event-driven)
+- **Strategy**: เมื่อมีอัลกอริทึมหลายตัวสำหรับงานชิ้นเดียวกัน และต้องการเปลี่ยนสลับกันไปมาในขณะรันไทม์ (เช่น การเข้ารหัสลับ, รูปแบบการนำเข้าไฟล์)
+- **Factory Method**: เมื่อต้องการสร้างอ็อบเจกต์ขึ้นมาใช้งานโดยไม่ระบุคลาสปลายทางที่จะสร้างตรงๆ</p>
+                            </div>
+                            <div class="info-block">
+                                <h4>Gemini Model Recommendation / คำแนะนำโมเดล Gemini</h4>
+                                <p>- **Gemini 1.5 Pro / Gemini 2.0 Pro**: Recommended for complex behavioral patterns (e.g. Command pattern, State machines) and generic patterns.
+- **Gemini 1.5 Flash / Gemini 2.0 Flash**: Suitable for implementing standard Singleton or simple Factory patterns.</p>
+                            </div>
+                            <div class="info-block prompt-block">
+                                <h4>Prompting Guidelines / ตัวอย่างสคริปต์คำถามนำร่อง</h4>
+                                <div class="prompt-code">Use this prompt to implement design patterns in Pascal:
+
+Write an Object Pascal unit implementing the [Pattern Name: e.g. Observer/Strategy] pattern.
+Use {$mode objfpc}{$H+} mode. Ensure proper lifetime management using constructors and destructors (override; inherited).
+If using interfaces for the pattern, explain the reference-counting rules to prevent memory leaks on Windows.</div>
+                            </div>
+                            <div class="info-block">
+                                <h4>Verification & Validation / วิธีการทดสอบความถูกต้อง</h4>
+                                <p>1. Write unit tests checking that the pattern classes interact as expected (e.g. observers receive event notifications when state updates).
+2. Run the tests under heaptrc to verify that no pattern objects are leaked.</p>
+                            </div>
+                        </div>
+                        <div class="perf-metrics">
+                            <span class="metric-badge">Memory Usage: <strong>Medium (3,000 - 5,000 Tokens)</strong></span>
+                            <span class="metric-badge">Speed Index: <strong>Medium (Reasoning required, 3-5 seconds)</strong></span>
+                            <span class="metric-badge">Accuracy: <strong>Highest (Using Gemini 1.5/2.0 Pro)</strong></span>
+                        </div>
+                    </article>
+                    <article class="skill-card">
+                        <div class="skill-header">
+                            <h3 class="skill-title">Domain-Driven Design in Object Pascal / การออกแบบโดยขับเคลื่อนด้วยโดเมนในภาษาอ็อบเจกต์ปาสคาล</h3>
+                        </div>
+                        <p class="skill-desc">Structuring complex enterprise desktop applications in Object Pascal using Domain-Driven Design (DDD) principles. Defining Bounded Contexts, Aggregates, Entities, and Value Objects. / การจัดโครงสร้างแอปพลิเคชันเดสก์ท็อประดับองค์กรในภาษา Object Pascal โดยใช้หลักการ Domain-Driven Design (DDD) การแบ่งขอบเขตเนื้อหา (Bounded Contexts) ตลอดจนการระบุ Aggregates, Entities และ Value Objects</p>
+                        <div class="info-grid">
+                            <div class="info-block">
+                                <h4>Purpose & When to Use / วัตถุประสงค์และกรณีที่นำไปใช้</h4>
+                                <p><strong>Purpose:</strong> To align software design with business domain models, isolate the core domain logic from framework complexities (such as databases and UI libraries), and reduce state errors by establishing clear boundaries and invariants for aggregates.
+
+เพื่อออกแบบสถาปัตยกรรมซอฟต์แวร์ให้สอดรับกับความต้องการทางธุรกิจ ป้องกันไม่ให้ตรรกะธุรกิจหลักปนเปื้อนกับรายละเอียดทางเทคนิค เช่น ไลบรารีการจัดการหน้าจอ (UI) หรือฐานข้อมูล และช่วยลดโอกาสการเกิดข้อผิดพลาดในการจัดเก็บข้อมูลผ่านขอบเขตของ Aggregate</p><br>
+                                <p><strong>When to Use:</strong> - In complex applications where business logic has many overlapping rules and conditions.
+- When you want to keep the core domain model database-agnostic.
+- When establishing clear software components representing different business sub-domains (e.g., Inventory, Sales, Billing).
+- ในโปรเจกต์ขนาดใหญ่ที่ตรรกะธุรกิจมีความซับซ้อน มีเงื่อนไขการทำงานซ้อนทับกันหลายประการ
+- เมื่อต้องการรักษาความถูกต้องและคงอยู่ของกฎทางธุรกิจ โดยไม่ต้องขึ้นตรงกับความซับซ้อนของคำสั่ง SQL หรือตารางฐานข้อมูล
+- เมื่อต้องการแบ่งโมดูลแอปพลิเคชันออกตามกลุ่มแผนกของธุรกิจจริง (เช่น คลังสินค้า, งานขาย, ระบบออกบิล)</p>
+                            </div>
+                            <div class="info-block">
+                                <h4>Gemini Model Recommendation / คำแนะนำโมเดล Gemini</h4>
+                                <p>- **For Modeling Aggregates and Invariants (การออกแบบโมเดลและกฎความถูกต้อง)**: Use **Gemini 1.5 Pro** / **Gemini 2.0 Pro**. High reasoning capacity is necessary to establish domain invariant checks, manage entity identities, and model bounded contexts correctly.
+- **For Writing Value Object Records (การเขียนโค้ดบันทึกค่าทั่วไป)**: Use **Gemini 1.5 Flash** / **Gemini 2.0 Flash**. Writing helper methods for simple record types (TMoney, TAddress) is fast and requires fewer cognitive tokens.
+
+---</p>
+                            </div>
+                            <div class="info-block prompt-block">
+                                <h4>Prompting Guidelines / ตัวอย่างสคริปต์คำถามนำร่อง</h4>
+                                <div class="prompt-code">Use this prompt format to guide the AI model in writing DDD Aggregate Roots and stack-allocated Value Objects:
+
+
+Please write an Object Pascal domain layer entity representing [Entity Name] as an Aggregate Root.
+Ensure that:
+1. Value Objects like [Value Object Name] are implemented as stack-allocated records with methods to avoid memory leak risks and heap allocation overhead.
+2. Invariants and business rules are enforced inside methods (e.g. AddItem checks state and quantity).
+3. Collection fields are managed internally using TObjectList, with proper lifetime management (destructor Destroy override calling .Free on lists).
+4. Code is clean and compiles under {$mode objfpc}{$H+}.
+
+Aggregates to design:
+[Describe your business Aggregate requirements here]
+
+
+---</div>
+                            </div>
+                            <div class="info-block">
+                                <h4>Verification & Validation / วิธีการทดสอบความถูกต้อง</h4>
+                            </div>
+                        </div>
+                        <div class="perf-metrics">
+                            <span class="metric-badge">Memory Usage: <strong>Medium (3,000 - 5,000 Tokens)</strong></span>
+                            <span class="metric-badge">Speed Index: <strong>Medium (Reasoning required, 3-5 seconds)</strong></span>
+                            <span class="metric-badge">Accuracy: <strong>Highest (Using Gemini 1.5/2.0 Pro)</strong></span>
+                        </div>
+                    </article>
+                    <article class="skill-card">
+                        <div class="skill-header">
+                            <h3 class="skill-title">Modular Architecture in Object Pascal / สถาปัตยกรรมแบบโมดูลในอ็อบเจกต์ปาสคาล</h3>
+                        </div>
+                        <p class="skill-desc">Designing highly modular Pascal applications using the native unit system and Lazarus packages (.lpk) to manage dependencies and avoid circular references. / การออกแบบระบบโมดูลาร์ในภาษาปาสคาลด้วย Unit System และการสร้าง Lazarus Packages (.lpk) ในการบริหารความขึ้นต่อกันและเลี่ยงปัญหาอ้างอิงวนลูป (Circular Dependency)</p>
+                        <div class="info-grid">
+                            <div class="info-block">
+                                <h4>Purpose & When to Use / วัตถุประสงค์และกรณีที่นำไปใช้</h4>
+                                <p><strong>Purpose:</strong> To organize large codebases into distinct, isolated modules (packages and units), managing dependency directions, and resolving standard Pascal circular reference issues compile-time.
+
+เพื่อสร้างสถาปัตยกรรมซอฟต์แวร์ขนาดใหญ่ที่แยกส่วนออกจากกันอย่างอิสระ ควบคุมทิศทางของความขึ้นต่อกัน (Dependency) และรู้วิธีแก้ไขปัญหาการ uses วนลูป (Circular Unit Dependency) ในปาสคาลได้ขณะคอมไพล์</p><br>
+                                <p><strong>When to Use:</strong> - When planning the structure of a multi-module Lazarus desktop application.
+- When creating reusable libraries or components shared across multiple projects.
+- When facing compile-time errors like Circular unit reference between UnitA and UnitB.
+- เมื่อเริ่มวางแผนจัดโครงสร้างแอปพลิเคชัน Lazarus ขนาดใหญ่ที่มีความซับซ้อนสูง
+- เมื่อต้องการแยกโค้ดบางส่วนเป็นห้องสมุดหรือไลบรารีเพื่อใช้ข้ามโปรเจกต์
+- เมื่อพบปัญหาคอมไพล์ไม่ผ่านจากข้อผิดพลาด Circular unit reference between UnitA and UnitB</p>
+                            </div>
+                            <div class="info-block">
+                                <h4>Gemini Model Recommendation / คำแนะนำโมเดล Gemini</h4>
+                                <p>- **Gemini 1.5 Pro / Gemini 2.0 Pro**: Crucial for mapping dependencies across multiple files and resolving compiler circular uses errors.
+- **Gemini 1.5 Flash / Gemini 2.0 Flash**: Good for generating simple package configuration scripts (.lpk) or unit uses boilerplates.</p>
+                            </div>
+                            <div class="info-block prompt-block">
+                                <h4>Prompting Guidelines / ตัวอย่างสคริปต์คำถามนำร่อง</h4>
+                                <div class="prompt-code">Use this prompt to resolve circular dependencies:
+
+Analyze these two Pascal units [Unit A] and [Unit B] which have a circular reference error (circular uses).
+Show how to refactor them by moving shared types or declaring interfaces in a third unit, or shifting units from the interface uses to the implementation uses section.</div>
+                            </div>
+                            <div class="info-block">
+                                <h4>Verification & Validation / วิธีการทดสอบความถูกต้อง</h4>
+                                <p>1. Compile the refactored units using lazbuild to verify that the compiler circular dependency error is resolved.
+2. Verify package structure compile order in the Lazarus Project Inspector.</p>
+                            </div>
+                        </div>
+                        <div class="perf-metrics">
+                            <span class="metric-badge">Memory Usage: <strong>Medium (3,000 - 5,000 Tokens)</strong></span>
+                            <span class="metric-badge">Speed Index: <strong>Medium (Reasoning required, 3-5 seconds)</strong></span>
+                            <span class="metric-badge">Accuracy: <strong>Highest (Using Gemini 1.5/2.0 Pro)</strong></span>
+                        </div>
+                    </article>
+                    <article class="skill-card">
+                        <div class="skill-header">
+                            <h3 class="skill-title">MVC & MVVM Patterns in Lazarus LCL / รูปแบบ MVC และ MVVM ใน Lazarus LCL</h3>
+                        </div>
+                        <p class="skill-desc">Transitioning from traditional tightly-coupled RAD (Rapid Application Development) layouts to Model-View-Controller (MVC) and Model-View-ViewModel (MVVM) architectures in Lazarus LCL desktop applications. / การเปลี่ยนผ่านจากการเขียนโปรแกรมแบบ RAD แบบเดิมที่ตัวแปรปนกันวุ่นวาย ไปสู่การแยกชั้นสถาปัตยกรรมแบบ Model-View-Controller (MVC) และ Model-View-ViewModel (MVVM) ในแอปพลิเคชัน Lazarus LCL</p>
+                        <div class="info-grid">
+                            <div class="info-block">
+                                <h4>Purpose & When to Use / วัตถุประสงค์และกรณีที่นำไปใช้</h4>
+                                <p><strong>Purpose:</strong> To prevent the "Big Ball of Mud" antipattern where UI logic, database queries, and business calculations are all written inside a single TForm class file. Separating concerns enables standalone unit testing (testing the ViewModel or Controller without rendering forms), code reusability, and easier GUI layout modifications.
+
+เพื่อหลีกเลี่ยงข้อผิดพลาดแบบ "Big Ball of Mud" ซึ่งนำตัวเชื่อมฐานข้อมูล ตรรกะประมวลผล และตัวคุม UI ไปกองอยู่ในไฟล์หน้าต่าง TForm เดียวกัน การแยกส่วนควบคุมตามสถาปัตยกรรมจะช่วยให้เขียนชุดทดสอบยูนิตแยกต่างหากได้ง่าย โค้ดมีโครงสร้างเรียบร้อย และเปลี่ยนดีไซน์ปุ่มกดหรือตารางโดยไม่พังตรรกะระบบเดิม</p><br>
+                                <p><strong>When to Use:</strong> - When building Lazarus applications with multiple forms sharing the same business workflows.
+- When you want to run unit tests to verify UI workflows without loading visual Windows components.
+- When migrating LCL desktop layouts to Console or Web clients without rewriting core code.
+- เมื่อระบบงานเดสก์ท็อปใน Lazarus เริ่มมีหลายหน้าจอที่เข้าถึงฐานข้อมูลและการประมวลผลรูปแบบเดียวกัน
+- เมื่อต้องการเขียนสคริปต์ตรวจความถูกต้องของปุ่มกดและเงื่อนไขการกรอกข้อมูล โดยไม่ต้องรันหน้าต่างหน้าจอจริง
+- เมื่อเตรียมย้ายแอปพลิเคชัน LCL ไปรันบน Console หรือ Web Server ในอนาคตโดยไม่ต้องการเขียนซ้ำหมด</p>
+                            </div>
+                            <div class="info-block">
+                                <h4>Gemini Model Recommendation / คำแนะนำโมเดล Gemini</h4>
+                                <p>- **For MVC Refactoring & Decoupling (การแยกสถาปัตยกรรมและถอดการพึ่งพา)**: Use **Gemini 1.5 Pro** / **Gemini 2.0 Pro**. Decoupling complex form controls and defining clear visual interface boundaries requires strong reasoning capabilities.
+- **For Writing simple View bindings or Observer boilerplate (การเขียนโค้ดผูกประสาน GUI ทั่วไป)**: Use **Gemini 1.5 Flash** / **Gemini 2.0 Flash**. Implementing straightforward LCL control hooks (e.g. button click redirects) or simple event callbacks is well-suited for Flash.
+
+---</p>
+                            </div>
+                            <div class="info-block prompt-block">
+                                <h4>Prompting Guidelines / ตัวอย่างสคริปต์คำถามนำร่อง</h4>
+                                <div class="prompt-code">Use this prompt format to guide the AI model in refactoring RAD forms to MVC/MVVM structures:
+
+
+Please decouple the following Lazarus LCL TForm code to use the MVC (Model-View-Controller) pattern.
+Ensure that:
+1. All database queries, variable updates, and business logic are removed from the TForm class.
+2. Create an interface (IView) declaring display methods (e.g. DisplayData).
+3. Implement a Controller class that accepts IView in its constructor.
+4. The TForm implements the IView interface, delegates click/create events to the controller, and only updates visual labels/grids.
+5. All code is valid under {$mode objfpc}{$H+}.
+
+Form Code to Refactor:
+[Insert your TForm unit code here]
+
+
+---</div>
+                            </div>
+                            <div class="info-block">
+                                <h4>Verification & Validation / วิธีการทดสอบความถูกต้อง</h4>
+                            </div>
+                        </div>
+                        <div class="perf-metrics">
+                            <span class="metric-badge">Memory Usage: <strong>Medium (3,000 - 5,000 Tokens)</strong></span>
+                            <span class="metric-badge">Speed Index: <strong>Medium (Reasoning required, 3-5 seconds)</strong></span>
+                            <span class="metric-badge">Accuracy: <strong>Highest (Using Gemini 1.5/2.0 Pro)</strong></span>
+                        </div>
+                    </article>
+                    <article class="skill-card">
+                        <div class="skill-header">
+                            <h3 class="skill-title">SOLID Design Principles in Object Pascal / หลักการออกแบบ SOLID ในภาษาอ็อบเจกต์ปาสคาล</h3>
+                        </div>
+                        <p class="skill-desc">Applying the five SOLID design principles in Object Pascal using interfaces, ensuring decoupling, modularity, and high testability in Lazarus applications. / การประยุกต์ใช้หลักการออกแบบ SOLID ห้าประการในภาษา Object Pascal โดยการใช้ Interfaces เพื่อช่วยให้การเขียนโค้ดแยกส่วนกันอย่างชัดเจน มีความยืดหยุ่น และทดสอบได้ง่ายบนระบบ Lazarus</p>
+                        <div class="info-grid">
+                            <div class="info-block">
+                                <h4>Purpose & When to Use / วัตถุประสงค์และกรณีที่นำไปใช้</h4>
+                                <p><strong>Purpose:</strong> To construct clean, scalable, and decoupled Object Pascal codebases. By adopting SOLID, components can be modified or extended independently, unit tests can run via mock interfaces, and the desktop GUI is completely separated from backend business logic.
+
+เพื่อสร้างระบบซอร์สโค้ด Object Pascal ที่สะอาด ขยายขนาดง่าย และไม่ยึดติดกันเกินไป (Decoupled) การใช้หลักการ SOLID จะช่วยให้แต่ละส่วนสามารถแก้ไขหรือขยายได้โดยไม่กระทบกัน สามารถเขียนยูนิตเทสแยกต่างหากได้ง่าย และหน้าจอ GUI จะแยกออกจากส่วนทำงานทางธุรกิจอย่างแท้จริง</p><br>
+                                <p><strong>When to Use:</strong> - When building mid-to-large business logic layers in Lazarus desktop projects.
+- When writing testable code that requires mocking databases or external services.
+- When multiple developers are working on different layers of the same application.
+- เมื่อต้องการสร้างเลเยอร์ตรรกะธุรกิจในโปรเจกต์ Lazarus ขนาดกลางถึงใหญ่
+- เมื่อต้องการเขียนโค้ดที่รองรับการทดสอบระดับยูนิต และจำเป็นต้องจำลอง (Mock) ส่วนฐานข้อมูลหรือบริการภายนอก
+- เมื่อต้องพัฒนาแอปพลิเคชันร่วมกันหลายคนในส่วนเลเยอร์ที่ต่างกัน</p>
+                            </div>
+                            <div class="info-block">
+                                <h4>Gemini Model Recommendation / คำแนะนำโมเดล Gemini</h4>
+                                <p>- **For Designing Architecture & Refactoring (การออกแบบโครงสร้างและการปรับปรุงโค้ด)**: Use **Gemini 1.5 Pro** / **Gemini 2.0 Pro**. Decoupling code, creating interfaces, and designing dependency graphs require high reasoning capabilities.
+- **For Generating Implementation Boilerplate (การเขียนโค้ดสืบทอดทั่วไป)**: Use **Gemini 1.5 Flash** / **Gemini 2.0 Flash**. Once the interfaces are defined, generating concrete classes (like SMTP mailers or SQL repositories) is routine and can be done quickly and cheaply with Flash.
+
+---</p>
+                            </div>
+                            <div class="info-block prompt-block">
+                                <h4>Prompting Guidelines / ตัวอย่างสคริปต์คำถามนำร่อง</h4>
+                                <div class="prompt-code">Use this prompt format to guide the AI model in refactoring tightly-coupled Pascal code into SOLID-compliant code:
+
+
+Please refactor the following Object Pascal unit to follow SOLID principles.
+Ensure that:
+1. Business logic is separated from GUI/LCL components (SRP).
+2. Tight dependencies are replaced with interfaces (DIP).
+3. The interface implementation descends from TInterfacedObject.
+4. Add a unique GUID to all interface declarations.
+5. All code is valid under {$mode objfpc}{$H+} syntax.
+
+Code to Refactor:
+[Insert your Pascal unit here]
+
+
+---</div>
+                            </div>
+                            <div class="info-block">
+                                <h4>Verification & Validation / วิธีการทดสอบความถูกต้อง</h4>
+                            </div>
+                        </div>
+                        <div class="perf-metrics">
+                            <span class="metric-badge">Memory Usage: <strong>Medium (3,000 - 5,000 Tokens)</strong></span>
+                            <span class="metric-badge">Speed Index: <strong>Medium (Reasoning required, 3-5 seconds)</strong></span>
+                            <span class="metric-badge">Accuracy: <strong>Highest (Using Gemini 1.5/2.0 Pro)</strong></span>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="category-section" id="backend">
+                <h2 class="category-title">Backend (การพัฒนาส่วนควบคุมระบบและฐานข้อมูล)</h2>
+                <div class="skills-grid">
+                    <article class="skill-card">
+                        <div class="skill-header">
+                            <h3 class="skill-title">Database Integration with SQLdb / การเชื่อมต่อฐานข้อมูลด้วย SQLdb</h3>
+                        </div>
+                        <p class="skill-desc">Integrating SQLite and SQL databases into Free Pascal applications using Lazarus SQLdb components, with emphasis on transactional safety and parameterized queries. / การจัดทำระบบเชื่อมโยงฐานข้อมูล SQLite และเซิร์ฟเวอร์ SQL ต่างๆ ด้วยชุดคอมโพเนนต์ SQLdb ของ Free Pascal ตลอดจนการจัดการทรานแซกชันและการส่งพารามิเตอร์แบบปลอดภัย</p>
+                        <div class="info-grid">
+                            <div class="info-block">
+                                <h4>Purpose & When to Use / วัตถุประสงค์และกรณีที่นำไปใช้</h4>
+                                <p><strong>Purpose:</strong> To master database access in Lazarus using the built-in SQLdb package. This covers configuring database connections (especially SQLite), executing SQL queries, securing database fields using parameterized statements, and managing data changes safely using transactional rollbacks.
+
+เพื่อทำความเข้าใจการเชื่อมต่อระบบฐานข้อมูลใน Lazarus ผ่านไลบรารี SQLdb เรียนรู้วิธีตั้งค่าเชื่อมต่อฐานข้อมูล (เน้น SQLite) การรันคำสั่ง SQL การส่งข้อมูลแบบพารามิเตอร์เพื่อความปลอดภัย และการจัดการข้อมูลด้วยธุรกรรม (Transaction) อย่างราบรื่น</p><br>
+                                <p><strong>When to Use:</strong> - When connecting a Lazarus desktop app to local files (SQLite, MS Access) or network RDBMS (PostgreSQL, MySQL, Firebird, MS SQL Server).
+- When performing database CRUD operations (Create, Read, Update, Delete) programmatically.
+- When you need to display tables dynamically inside TDBGrid visual controls.
+- เมื่อต้องการเชื่อมต่อระบบกับฐานข้อมูลโลคัลไฟล์ (SQLite) หรือฐานข้อมูลเน็ตเวิร์ก (PostgreSQL, MySQL, MSSQL)
+- เมื่อเขียนโปรแกรมสร้าง ดึงข้อมูล อัปเดต หรือลบ (CRUD) บนข้อมูลในฐานข้อมูล
+- เมื่อต้องการดึงตารางมาแสดงผลตรงๆ บนคอมโพเนนต์อย่าง TDBGrid</p>
+                            </div>
+                            <div class="info-block">
+                                <h4>Gemini Model Recommendation / คำแนะนำโมเดล Gemini</h4>
+                                <p>- **Gemini 1.5 Flash / Gemini 2.0 Flash**: Excellent for generating routine SQL query wrappers, parameter bindings, and transaction blocks.
+- **Gemini 1.5 Pro / Gemini 2.0 Pro**: Use if you need to optimize database connection pooling or debug complex SQLite locking behaviors.</p>
+                            </div>
+                            <div class="info-block prompt-block">
+                                <h4>Prompting Guidelines / ตัวอย่างสคริปต์คำถามนำร่อง</h4>
+                                <div class="prompt-code">Use this prompt to generate SQLdb transaction-aware code:
+
+Write an Object Pascal database query handler using SQLdb components (TSQLQuery, TSQLTransaction).
+Ensure that:
+1. All queries are parameterized to prevent SQL injection.
+2. Commit and Rollback are safely wrapped in try..except blocks.
+3. The query is opened and closed properly to avoid database lockups.</div>
+                            </div>
+                            <div class="info-block">
+                                <h4>Verification & Validation / วิธีการทดสอบความถูกต้อง</h4>
+                                <p>1. Write a test case that inserts a record and then throws a forced exception.
+2. Verify that the transaction rolled back and no row was added to the database.
+3. Test database connections using SQLite in-memory mode (:memory:) for fast testing.</p>
+                            </div>
+                        </div>
+                        <div class="perf-metrics">
+                            <span class="metric-badge">Memory Usage: <strong>Low (1,500 - 2,500 Tokens)</strong></span>
+                            <span class="metric-badge">Speed Index: <strong>Fastest (Sub-second / 1-2 seconds with Flash)</strong></span>
+                            <span class="metric-badge">Accuracy: <strong>High (Syntax validation checks)</strong></span>
+                        </div>
+                    </article>
+                    <article class="skill-card">
+                        <div class="skill-header">
+                            <h3 class="skill-title">Object-Relational Mapping (ORM) in Object Pascal / การทำ ORM ในภาษาอ็อบเจกต์ปาสคาล</h3>
+                        </div>
+                        <p class="skill-desc">Transitioning from manual SQL query operations (using SQLdb components) to Object-Relational Mapping (ORM) in Free Pascal and Lazarus. Mapping class properties to database schemas and managing CRUD transactions programmatically. / การเปลี่ยนผ่านจากการเขียนและควบคุมคำสั่ง SQL ด้วยตนเอง ไปสู่ระบบ Object-Relational Mapping (ORM) ใน Free Pascal และ Lazarus การผูกความสัมพันธ์ของฟิลด์และคลาสเข้ากับฐานข้อมูล</p>
+                        <div class="info-grid">
+                            <div class="info-block">
+                                <h4>Purpose & When to Use / วัตถุประสงค์และกรณีที่นำไปใช้</h4>
+                                <p><strong>Purpose:</strong> To eliminate SQL injection vulnerabilities, reduce manual data-mapping boilerplate code, and make the application database-agnostic. By writing ORM records, database schemas are generated automatically, and records are retrieved, modified, and saved as standard Pascal objects.
+
+เพื่อกำจัดจุดอ่อนเรื่อง SQL Injection, ลดโค้ดซ้ำซ้อนของการแปลงแถวข้อมูลฐานข้อมูลเป็นตัวแปรอ็อบเจกต์ (Data Mapping) และช่วยให้ระบบงานไม่ยึดติดกับฐานข้อมูลยี่ห้อใดยี่ห้อหนึ่ง โค้ดของระบบ ORM จะจำลองตารางฐานข้อมูลด้วยโครงสร้างออบเจกต์ปาสคาล ซึ่งช่วยให้เขียนและแก้ไขข้อมูลได้ผ่านเมทอดประมวลผลทั่วไป</p><br>
+                                <p><strong>When to Use:</strong> - When building database applications requiring compatibility with multiple engines (SQLite, PostgreSQL, MS SQL).
+- When you want to eliminate writing repetitive CRUD SQL statements (INSERT, UPDATE, SELECT).
+- When implementing DDD where domain aggregates need to persist without revealing database implementation details.
+- เมื่อต้องการให้โปรเจกต์รองรับฐานข้อมูลหลากหลายค่ายพร้อมกันโดยไม่ต้องแก้ไขคำสั่ง SQL ภายในโค้ดหลัก
+- เมื่อต้องการยกเลิกการเขียนคำสั่ง CRUD พื้นฐานซ้ำๆ เช่น INSERT INTO... หรือ UPDATE... ด้วยมือ
+- เมื่อทำงานร่วมกับหลักการ Domain-Driven Design (DDD) และต้องการบันทึกสถานะโดยไม่ให้คลาสในระดับโดเมนปนเปื้อนโค้ดฐานข้อมูล</p>
+                            </div>
+                            <div class="info-block">
+                                <h4>Gemini Model Recommendation / คำแนะนำโมเดล Gemini</h4>
+                                <p>- **For ORM Architecture & Reflection Logic (การออกแบบโครงสร้าง ORM และระบบ RTTI)**: Use **Gemini 1.5 Pro** / **Gemini 2.0 Pro**. Reflection, metadata mapping, and relational join designs require advanced programming reasoning.
+- **For Generating Entity Classes (การสร้างคลาสจำลองตารางฐานข้อมูล)**: Use **Gemini 1.5 Flash** / **Gemini 2.0 Flash**. Once the database schema is decided, converting tables into simple published properties is highly repetitive and optimal for Flash.
+
+---</p>
+                            </div>
+                            <div class="info-block prompt-block">
+                                <h4>Prompting Guidelines / ตัวอย่างสคริปต์คำถามนำร่อง</h4>
+                                <div class="prompt-code">Use this prompt format to guide the AI model in writing ORM models and operations in Pascal:
+
+
+Please write a Free Pascal unit declaring a set of database entities for an ORM model representing [Describe tables: e.g. Customer and Invoices].
+Ensure that:
+1. The classes inherit from TPersistent or a designated ORM base class, and compile with RTTI enabled ({$M+}).
+2. All persistent columns are declared as properties inside the "published" section.
+3. Show an example of how to perform CRUD operations (Add, Retrieve, Update) on these entities using mORMot ORM concepts.
+4. Code is clean and compiles under {$mode objfpc}{$H+}.
+
+ORM Requirements:
+[Describe columns and relationships here]
+
+
+---</div>
+                            </div>
+                            <div class="info-block">
+                                <h4>Verification & Validation / วิธีการทดสอบความถูกต้อง</h4>
+                            </div>
+                        </div>
+                        <div class="perf-metrics">
+                            <span class="metric-badge">Memory Usage: <strong>Low (1,500 - 2,500 Tokens)</strong></span>
+                            <span class="metric-badge">Speed Index: <strong>Fastest (Sub-second / 1-2 seconds with Flash)</strong></span>
+                            <span class="metric-badge">Accuracy: <strong>High (Syntax validation checks)</strong></span>
+                        </div>
+                    </article>
+                    <article class="skill-card">
+                        <div class="skill-header">
+                            <h3 class="skill-title">REST API Server / การสร้าง REST API Server</h3>
+                        </div>
+                        <p class="skill-desc">Developing RESTful web API services in Free Pascal using the fpWeb framework (fcl-web) to handle HTTP routes and JSON request/response payloads. / การพัฒนาเว็บบริการ RESTful API ด้วยเฟรมเวิร์ก fpWeb (fcl-web) ของ Free Pascal ในการประมวลผลเส้นทาง HTTP และตอบสนองในรูปแบบข้อมูล JSON</p>
+                        <div class="info-grid">
+                            <div class="info-block">
+                                <h4>Purpose & When to Use / วัตถุประสงค์และกรณีที่นำไปใช้</h4>
+                                <p><strong>Purpose:</strong> To construct lightweight HTTP endpoints in Free Pascal that parse client payloads, execute database commands, and return structured JSON arrays to client applications.
+
+เพื่อพัฒนาระบบให้บริการเว็บ API หรือ HTTP Endpoints น้ำหนักเบาใน Free Pascal ซึ่งประมวลผลข้อมูลขาเข้า ตรวจสอบการเชื่อมต่อ และส่งผลลัพธ์กลับในรูป JSON อย่างรวดเร็ว</p><br>
+                                <p><strong>When to Use:</strong> - When building a web service or backend microservice in Pascal.
+- When creating a REST client interface for desktop applications.
+- When you want to expose local SQLite data to web browsers or mobile apps.
+- เมื่อต้องการให้บริการเซิร์ฟเวอร์ย่อย (Microservice) หรือแบ็กเอนด์ของเว็บด้วยภาษาปาสคาล
+- เมื่อต้องการแปลงโปรแกรมให้เป็น REST API เพื่อส่งต่อข้อมูล SQLite ไปหาเว็บบราวเซอร์หรือแอปพลิเคชันมือถือ</p>
+                            </div>
+                            <div class="info-block">
+                                <h4>Gemini Model Recommendation / คำแนะนำโมเดล Gemini</h4>
+                                <p>- **Gemini 1.5 Flash / Gemini 2.0 Flash**: Great for writing REST controllers, route mapping, and JSON response payloads.
+- **Gemini 1.5 Pro / Gemini 2.0 Pro**: Recommended for designing custom authentication middleware or managing thread-safe application states in REST servers.</p>
+                            </div>
+                            <div class="info-block prompt-block">
+                                <h4>Prompting Guidelines / ตัวอย่างสคริปต์คำถามนำร่อง</h4>
+                                <div class="prompt-code">Use this prompt to generate REST server routes:
+
+Create a REST API endpoint module in Free Pascal using fpWeb (TFPWebModule).
+Handle incoming GET and POST requests, parse the body content as JSON, and return a JSON payload with appropriate HTTP status codes.</div>
+                            </div>
+                            <div class="info-block">
+                                <h4>Verification & Validation / วิธีการทดสอบความถูกต้อง</h4>
+                                <p>1. Write a mock test using TRequest and TResponse objects without starting a real socket server.
+2. Feed different HTTP verbs (GET, POST) and query parameters, and assert that status codes and JSON payloads are returned correctly.</p>
+                            </div>
+                        </div>
+                        <div class="perf-metrics">
+                            <span class="metric-badge">Memory Usage: <strong>Low (1,500 - 2,500 Tokens)</strong></span>
+                            <span class="metric-badge">Speed Index: <strong>Fastest (Sub-second / 1-2 seconds with Flash)</strong></span>
+                            <span class="metric-badge">Accuracy: <strong>High (Syntax validation checks)</strong></span>
+                        </div>
+                    </article>
+                    <article class="skill-card">
+                        <div class="skill-header">
+                            <h3 class="skill-title">SOA & SOAP-to-REST Migration / สถาปัตยกรรมแบบบริการและการย้ายระบบจาก SOAP เป็น REST</h3>
+                        </div>
+                        <p class="skill-desc">Transitioning from monolithic n-Tier systems to decoupled Service-Oriented Architectures (SOA) and migrating legacy XML-based SOAP services to modern JSON-over-HTTP RESTful APIs in Free Pascal and Lazarus. / การเปลี่ยนผ่านจากสถาปัตยกรรม n-Tier แบบเดิม ไปสู่สถาปัตยกรรมแบบบริการ (SOA) และการย้ายระบบเว็บเซอร์วิสจาก SOAP XML ดั้งเดิม ไปเป็น RESTful API ด้วยรูปแบบข้อมูล JSON ใน Free Pascal และ Lazarus</p>
+                        <div class="info-grid">
+                            <div class="info-block">
+                                <h4>Purpose & When to Use / วัตถุประสงค์และกรณีที่นำไปใช้</h4>
+                                <p><strong>Purpose:</strong> To modernize legacy network communications in Lazarus systems. Migrating from SOAP XML to JSON REST APIs reduces bandwidth consumption (by eliminating heavy SOAP envelopes), simplifies client integration (web, mobile, and desktop can easily parse JSON), and decouples application services into modular, separately deployable SOA endpoints.
+
+เพื่ออัปเดตระบบสื่อสารข้อมูลเครือข่ายของโปรแกรม Lazarus ให้ทันสมัย การย้ายจาก SOAP XML มาสู่ JSON REST APIs ช่วยลดปริมาณการรับส่งข้อมูลผ่านเครือข่าย (ตัด XML Envelope ขนาดใหญ่ออก) ทำให้ระบบฝั่งไคลเอนต์ (ทั้งเว็บ, มือถือ, และโปรแกรมเดสก์ท็อป) เชื่อมต่อได้ง่าย และช่วยจัดเรียงบริการต่างๆ ให้แยกออกจากกันเป็นส่วนย่อยแบบ SOA</p><br>
+                                <p><strong>When to Use:</strong> - When refactoring legacy Lazarus/Delphi clients that communicate via old DCOM, SOAP, or XML-RPC protocols.
+- When expanding desktop services to be consumed by external web applications or third-party APIs.
+- When decoupling a large database backend into a microservices or SOA-based architecture on Windows.
+- เมื่อต้องการปรับปรุงโปรแกรมเก่าใน Lazarus/Delphi ที่ยังเรียกข้อมูลผ่าน DCOM, SOAP หรือ XML-RPC
+- เมื่อมีโครงการขยายขอบเขตการใช้งานเดสก์ท็อปให้รองรับการเชื่อมต่อกับเว็บแอปพลิเคชันหรือ API ภายนอก
+- เมื่อต้องสลายโครงสร้างสถาปัตยกรรมขนาดใหญ่ (Monolith) ออกเป็นบริการย่อยแบบ SOA บน Windows</p>
+                            </div>
+                            <div class="info-block">
+                                <h4>Gemini Model Recommendation / คำแนะนำโมเดล Gemini</h4>
+                                <p>- **For Defining SOA Architecture and Contracts (การออกแบบบริการและอินเทอร์เฟซสัญญา)**: Use **Gemini 1.5 Pro** / **Gemini 2.0 Pro**. Organizing multi-module SOA interactions and mapping business services into clean interfaces require deep reasoning capabilities.
+- **For Mapping JSON payloads & writing endpoints (การแปลงข้อมูล JSON และเขียนโค้ด Endpoint)**: Use **Gemini 1.5 Flash** / **Gemini 2.0 Flash**. Writing parsing code for query strings and translating database records into JSON fields is highly repetitive and efficient for Flash.
+
+---</p>
+                            </div>
+                            <div class="info-block prompt-block">
+                                <h4>Prompting Guidelines / ตัวอย่างสคริปต์คำถามนำร่อง</h4>
+                                <div class="prompt-code">Use this prompt format to guide the AI model in migrating SOAP services to JSON REST endpoints in Pascal:
+
+
+Please help me migrate a legacy SOAP XML web service method to a modern JSON RESTful endpoint in Free Pascal.
+Requirements:
+1. Replace the XML SOAP input parser with parameter extraction from QueryFields (GET) or request JSON parsing from Content (POST/PUT) using fpjson.
+2. Build the REST endpoint structure using fpWeb (THTMLHTTPModule or TFPWebModule).
+3. Return the response as a JSON string with the ContentType set to 'application/json'.
+4. Ensure correct HTTP status codes are set (e.g. 200 for OK, 400 for bad parameters, 405 for incorrect verbs).
+5. All code must compile under {$mode objfpc}{$H+}.
+
+SOAP Code / Payload to Migrate:
+[Insert your SOAP unit or XML payload here]
+
+
+---</div>
+                            </div>
+                            <div class="info-block">
+                                <h4>Verification & Validation / วิธีการทดสอบความถูกต้อง</h4>
+                            </div>
+                        </div>
+                        <div class="perf-metrics">
+                            <span class="metric-badge">Memory Usage: <strong>Low (1,500 - 2,500 Tokens)</strong></span>
+                            <span class="metric-badge">Speed Index: <strong>Fastest (Sub-second / 1-2 seconds with Flash)</strong></span>
+                            <span class="metric-badge">Accuracy: <strong>High (Syntax validation checks)</strong></span>
+                        </div>
+                    </article>
+                    <article class="skill-card">
+                        <div class="skill-header">
+                            <h3 class="skill-title">Windows Services (Daemon) / การพัฒนาวินโดวส์เซอร์วิส</h3>
+                        </div>
+                        <p class="skill-desc">Developing background server processes (Windows Services) in Free Pascal using the LazDaemon package to run non-interactive services on Windows. / การสร้างโปรแกรมเบื้องหลังที่ไม่มีส่วนติดต่อผู้ใช้ (Windows Services) ด้วยแพ็กเกจ LazDaemon ของ Free Pascal เพื่อรันบริการที่รันอัตโนมัติเมื่อระบบปฏิบัติการวินโดวส์เปิดใช้งาน</p>
+                        <div class="info-grid">
+                            <div class="info-block">
+                                <h4>Purpose & When to Use / วัตถุประสงค์และกรณีที่นำไปใช้</h4>
+                                <p><strong>Purpose:</strong> To design and deploy headless background applications on Windows that start automatically during boot time, run with system privileges, and handle system events like start, stop, pause, and shutdown.
+
+เพื่อทำความเข้าใจการเขียนและการติดตั้งโปรแกรมลักษณะ Windows Service ใน Free Pascal ซึ่งสามารถเปิดทำงานได้เองเมื่อเปิดเครื่อง รันภายใต้สิทธิ์ System และควบคุมได้ผ่าน Services.msc ของ Windows</p><br>
+                                <p><strong>When to Use:</strong> - When building backend applications that must run 24/7 without user login (e.g. database syncer, backup worker, custom web server).
+- When developing monitoring services or system utilities for Windows Servers.
+- เมื่อต้องการให้เซิร์ฟเวอร์ย่อยทำงานตลอด 24 ชั่วโมงโดยไม่ต้องมีผู้ใช้งานล็อกอินเครื่อง (เช่น โปรแกรมซิงก์ข้อมูล, รันสำรองข้อมูลอัตโนมัติ)
+- เมื่อเขียนชุดเครื่องมือตรวจสอบระบบหรือประมวลผลงานแบตช์ระดับล่างบน Windows Server</p>
+                            </div>
+                            <div class="info-block">
+                                <h4>Gemini Model Recommendation / คำแนะนำโมเดล Gemini</h4>
+                                <p>- **Gemini 1.5 Pro / Gemini 2.0 Pro**: Recommended because writing background services requires understanding OS service control signals, registry states, and service security contexts.
+- **Gemini 1.5 Flash / Gemini 2.0 Flash**: Good for generating simple background thread logic inside the service loop.</p>
+                            </div>
+                            <div class="info-block prompt-block">
+                                <h4>Prompting Guidelines / ตัวอย่างสคริปต์คำถามนำร่อง</h4>
+                                <div class="prompt-code">Use this prompt to write Windows Services:
+
+Write a Windows Service application using the Lazarus TDaemon class.
+Define the service lifecycle methods (OnStart, OnStop, OnPause, OnContinue).
+Include code showing how to log events to the Windows Event Log.</div>
+                            </div>
+                            <div class="info-block">
+                                <h4>Verification & Validation / วิธีการทดสอบความถูกต้อง</h4>
+                                <p>1. Compile the service binary. Install it on Windows using YourService.exe -i.
+2. Verify it installs successfully in Windows Service Control Manager (sc query YourService).
+3. Start the service, verify it executes, and uninstall using YourService.exe -u.</p>
+                            </div>
+                        </div>
+                        <div class="perf-metrics">
+                            <span class="metric-badge">Memory Usage: <strong>Low (1,500 - 2,500 Tokens)</strong></span>
+                            <span class="metric-badge">Speed Index: <strong>Fastest (Sub-second / 1-2 seconds with Flash)</strong></span>
+                            <span class="metric-badge">Accuracy: <strong>High (Syntax validation checks)</strong></span>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="category-section" id="frontend">
+                <h2 class="category-title">Frontend (การพัฒนาส่วนติดต่อผู้ใช้เดสก์ท็อป - LCL)</h2>
+                <div class="skills-grid">
+                    <article class="skill-card">
+                        <div class="skill-header">
+                            <h3 class="skill-title">Custom Component Development / การพัฒนาคอมโพเนนต์แบบกำหนดเอง</h3>
+                        </div>
+                        <p class="skill-desc">Designing, writing, packaging, and installing custom visual (TGraphicControl, TWinControl) and non-visual components into the Lazarus IDE palette. / การออกแบบ เขียน บรรจุแพ็กเกจ และติดตั้งคอมโพเนนต์แบบแสดงผลและไม่แสดงผล (Visual & Non-Visual Components) เข้าสู่แถบเครื่องมือของ Lazarus IDE</p>
+                        <div class="info-grid">
+                            <div class="info-block">
+                                <h4>Purpose & When to Use / วัตถุประสงค์และกรณีที่นำไปใช้</h4>
+                                <p><strong>Purpose:</strong> To create custom reusable controls, expose their settings to the IDE's Object Inspector via published properties, package them into a .lpk file, and rebuild the Lazarus IDE to register the new component.
+
+เพื่อสร้างคอมโพเนนต์หรือคอนโทรลไว้ใช้ซ้ำ นำเสนอค่าคอนฟิกให้สามารถปรับผ่านแถบ Object Inspector ใน IDE ด้วย published properties รวบรวมยูนิตเข้าแพ็กเกจ (.lpk) และคอมไพล์เพื่อติดตั้งเข้าเป็นแถบเครื่องมือมาตรฐานของ Lazarus</p><br>
+                                <p><strong>When to Use:</strong> - When you need a specialized user interface control (e.g. customized charts, styled buttons, custom gauges) not available in standard LCL.
+- When you want to bundle complex business services into a non-visual drag-and-drop component (e.g., specialized api clients).
+- เมื่อต้องการสร้างคอนโทรลหน้าจอพิเศษ (เช่น ปุ่มกดลวดลายเฉพาะ, เกจวัด, ตารางแบบพิเศษ) ที่ไม่มีในคอมโพเนนต์หลัก
+- เมื่อต้องการรวมตรรกะระบบให้ทำงานเบื้องหลังในรูปแบบกล่องไอคอนลากวาง (Non-Visual Component)</p>
+                            </div>
+                            <div class="info-block">
+                                <h4>Gemini Model Recommendation / คำแนะนำโมเดล Gemini</h4>
+                                <p>- **Gemini 1.5 Pro / Gemini 2.0 Pro**: Recommended due to package dependency rules, IDE integration design, and custom canvas GDI drawing states.
+- **Gemini 1.5 Flash / Gemini 2.0 Flash**: Good for simple property listings and published variable declarations.</p>
+                            </div>
+                            <div class="info-block prompt-block">
+                                <h4>Prompting Guidelines / ตัวอย่างสคริปต์คำถามนำร่อง</h4>
+                                <div class="prompt-code">Use this prompt to design custom LCL controls:
+
+Write a custom TGraphicControl descendant in Object Pascal.
+Include published properties for the Object Inspector and override the Paint method to draw custom shapes on the canvas.
+Show the Register procedure to install it into the Component Palette.</div>
+                            </div>
+                            <div class="info-block">
+                                <h4>Verification & Validation / วิธีการทดสอบความถูกต้อง</h4>
+                                <p>1. Compile the component package (.lpk) using lazbuild to verify it compiles without errors.
+2. Install the package in the IDE, verify it appears on the Component Palette, and draw it on a form.</p>
+                            </div>
+                        </div>
+                        <div class="perf-metrics">
+                            <span class="metric-badge">Memory Usage: <strong>Low (1,500 - 2,500 Tokens)</strong></span>
+                            <span class="metric-badge">Speed Index: <strong>Fastest (Sub-second / 1-2 seconds with Flash)</strong></span>
+                            <span class="metric-badge">Accuracy: <strong>High (Syntax validation checks)</strong></span>
+                        </div>
+                    </article>
+                    <article class="skill-card">
+                        <div class="skill-header">
+                            <h3 class="skill-title">LCL Fundamentals / พื้นฐาน Lazarus Component Library (LCL)</h3>
+                        </div>
+                        <p class="skill-desc">Understanding the architecture, lifecycle, and forms of the Lazarus Component Library (LCL) to build high-quality, High-DPI aware desktop applications on Windows. / ทำความเข้าใจสถาปัตยกรรม วงจรชีวิตของฟอร์ม และโครงสร้างทรัพยากรของ LCL ในการสร้างแอปพลิเคชันเดสก์ท็อปบนวินโดวส์ที่รองรับหน้าจอความละเอียดสูง (High-DPI)</p>
+                        <div class="info-grid">
+                            <div class="info-block">
+                                <h4>Purpose & When to Use / วัตถุประสงค์และกรณีที่นำไปใช้</h4>
+                                <p><strong>Purpose:</strong> To master the core principles of LCL (the UI framework of Lazarus), including application initialization, forms creation, resource handling, and DPI scaling on modern Windows displays.
+
+เพื่อศึกษาหัวใจหลักของ LCL (เฟรมเวิร์กจัดการส่วนติดต่อผู้ใช้ของ Lazarus) รวมถึงขั้นตอนการเปิดโปรแกรม การเปิด/ปิดหน้าต่างฟอร์ม การเชื่อมทรัพยากรแบบโมเดลข้อความ (.lfm) และการจัดขนาดหน้าจอให้คมชัดบนวินโดวส์</p><br>
+                                <p><strong>When to Use:</strong> - For all Lazarus desktop visual applications on Windows.
+- When configuring visual forms, controls, application setups, and high-resolution screen adaptations.
+- เมื่อเริ่มพัฒนาโปรเจกต์เดสก์ท็อปแบบ GUI ทุกประเภทใน Lazarus บนระบบ Windows
+- เมื่อต้องการจัดการหน้าต่างฟอร์ม วงจรเกิดดับของคอมโพเนนต์ และปรับโปรแกรมให้รองรับจอภาพ 4K/DPI สูง</p>
+                            </div>
+                            <div class="info-block">
+                                <h4>Gemini Model Recommendation / คำแนะนำโมเดล Gemini</h4>
+                                <p>- **Gemini 1.5 Flash / Gemini 2.0 Flash**: Excellent for handling routine LCL properties, form events, and standard UI lifecycles.
+- **Gemini 1.5 Pro / Gemini 2.0 Pro**: Recommended for debugging complex message flows, focus changes, or cross-platform LCL rendering issues.</p>
+                            </div>
+                            <div class="info-block prompt-block">
+                                <h4>Prompting Guidelines / ตัวอย่างสคริปต์คำถามนำร่อง</h4>
+                                <div class="prompt-code">Use this prompt to query LCL Form lifecycle rules:
+
+Explain the lifecycle sequence of a Lazarus TForm (Create, Show, Close, Destroy).
+Show code exemplifying where to initialize memory and where to free it.
+Show how to make the form DPI-aware (High-DPI Scaling) for modern Windows displays.</div>
+                            </div>
+                            <div class="info-block">
+                                <h4>Verification & Validation / วิธีการทดสอบความถูกต้อง</h4>
+                                <p>1. Verify that Application.Scaled := True; is set.
+2. Create a test form, open and close it, and check with heaptrc to ensure all allocated child objects are freed.</p>
+                            </div>
+                        </div>
+                        <div class="perf-metrics">
+                            <span class="metric-badge">Memory Usage: <strong>Low (1,500 - 2,500 Tokens)</strong></span>
+                            <span class="metric-badge">Speed Index: <strong>Fastest (Sub-second / 1-2 seconds with Flash)</strong></span>
+                            <span class="metric-badge">Accuracy: <strong>High (Syntax validation checks)</strong></span>
+                        </div>
+                    </article>
+                    <article class="skill-card">
+                        <div class="skill-header">
+                            <h3 class="skill-title">Responsive Desktop UI / การออกแบบ UI ที่ยืดหยุ่น</h3>
+                        </div>
+                        <p class="skill-desc">Utilizing LCL layout controls, Anchors, Align, and panels (TFlowPanel, TGridPanel) to design responsive desktop user interfaces that adapt to resize and scaling on Windows. / การใช้คุณสมบัติ Anchors, Align และคอนโทรลควบคุมเลย์เอาต์ (TFlowPanel, TGridPanel) ในการจัดวางส่วนต่อประสานให้ยืดหยุ่น ปรับรูปร่างได้ถูกต้องตามขนาดหน้าต่างและหน้าจอคอมพิวเตอร์ที่เปลี่ยนไป</p>
+                        <div class="info-grid">
+                            <div class="info-block">
+                                <h4>Purpose & When to Use / วัตถุประสงค์และกรณีที่นำไปใช้</h4>
+                                <p><strong>Purpose:</strong> To construct desktop windows and dialogs that resize correctly, expand, or adjust child controls logically, avoiding static layouts with hardcoded coordinates that clip text or look broken when scaled.
+
+เพื่อออกแบบและจัดทำระบบจัดวางองค์ประกอบปุ่มกด ฟิลด์กรอกข้อความ และตารางข้อมูลให้ยืดหยุ่นตามการย่อขยายหน้าต่างโปรแกรม หลีกเลี่ยงเลย์เอาต์แบบตรึงตำแหน่งตายตัว (Static Coordinates) ซึ่งมักเจอปัญหาตัวอักษรล้นหลุดขอบหน้าจอ</p><br>
+                                <p><strong>When to Use:</strong> - When building forms that are resizable by the user.
+- When designing applications that must look uniform on different Windows screen resolutions and aspect ratios.
+- When creating complex panels with dynamic content or hidden panels.
+- เมื่อต้องการสร้างหน้าต่างฟอร์มที่อนุญาตให้ผู้ใช้ย่อขยายหน้าต่างได้อิสระ
+- เมื่อออกแบบหน้าจอระบบที่ต้องการให้สัดส่วนสวยงามเท่ากันในทุกๆ จอภาพคอมพิวเตอร์และสัดส่วนจอ (Aspect Ratio) ที่ต่างกัน
+- เมื่อต้องซ่อนหรือแสดงแถบเมนูด้านข้าง (Collapsible panels) แบบไดนามิก</p>
+                            </div>
+                            <div class="info-block">
+                                <h4>Gemini Model Recommendation / คำแนะนำโมเดล Gemini</h4>
+                                <p>- **Gemini 1.5 Flash / Gemini 2.0 Flash**: Ideal for generating LCL layout positioning code and anchoring properties.
+- **Gemini 1.5 Pro / Gemini 2.0 Pro**: Recommended for advanced dynamic layout scaling computations and custom resize handlers.</p>
+                            </div>
+                            <div class="info-block prompt-block">
+                                <h4>Prompting Guidelines / ตัวอย่างสคริปต์คำถามนำร่อง</h4>
+                                <div class="prompt-code">Use this prompt to align LCL controls responsively:
+
+Write a Lazarus LCL layout using Anchors and Alignments.
+Explain how to configure AnchorSide properties programmatically to position a button relative to an edit box.
+Show how to use TFlowPanel and TGridPanel for dynamic resizing on Windows.</div>
+                            </div>
+                            <div class="info-block">
+                                <h4>Verification & Validation / วิธีการทดสอบความถูกต้อง</h4>
+                                <p>1. Verify that the form layouts scale properly when the form is resized at runtime.
+2. Test that UIs render correctly on different screen resolutions.</p>
+                            </div>
+                        </div>
+                        <div class="perf-metrics">
+                            <span class="metric-badge">Memory Usage: <strong>Low (1,500 - 2,500 Tokens)</strong></span>
+                            <span class="metric-badge">Speed Index: <strong>Fastest (Sub-second / 1-2 seconds with Flash)</strong></span>
+                            <span class="metric-badge">Accuracy: <strong>High (Syntax validation checks)</strong></span>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="category-section" id="code_management">
+                <h2 class="category-title">Code Management (การบริหารจัดการโค้ด)</h2>
+                <div class="skills-grid">
+                    <article class="skill-card">
+                        <div class="skill-header">
+                            <h3 class="skill-title">Debugging & Diagnostics / การดีบักและตรวจวิเคราะห์</h3>
+                        </div>
+                        <p class="skill-desc">Utilizing Lazarus FpDebug, GDB, watches, call stack inspects, and the heaptrc tool to identify logical errors and trace memory leaks. / การประยุกต์ใช้งานเครื่องมือแกะรอย FpDebug, GDB, ตั้งค่าจุดพัก (Breakpoints), เฝ้าดูตัวแปร (Watches) และดักจับความเสียหายหน่วยความจำรั่วไหลด้วยฟังก์ชัน heaptrc ของ Free Pascal</p>
+                        <div class="info-grid">
+                            <div class="info-block">
+                                <h4>Purpose & When to Use / วัตถุประสงค์และกรณีที่นำไปใช้</h4>
+                                <p><strong>Purpose:</strong> To master debugging techniques within the Lazarus IDE, diagnose application crashes, step through execution path, and find pointer leaks at program closure.
+
+เพื่อสร้างทักษะในการเฝ้าระวัง ตรวจสอบ และแก้ไขข้อผิดพลาด (Debug) บนโปรแกรมเดสก์ท็อป โดยควบคุมผ่าน IDE แกะรอยความผิดปกติของตัวแปร และดักการคืนค่า RAM ที่ผิดปกติเมื่อสิ้นสุดโปรแกรม</p><br>
+                                <p><strong>When to Use:</strong> - When tracking runtime errors, Access Violations (AV), or crash indicators on Windows.
+- When inspecting variable states and object structures inside complex loops.
+- When optimizing memory safety to guarantee zero memory leaks before releasing builds.
+- เมื่อต้องการแก้ไขปัญหาความล้มเหลว (Crash) หรือ Access Violation (AV) ระหว่างรันโปรแกรม
+- เมื่อต้องการตรวจสอบความถูกต้องของค่าในตัวแปรและโครงสร้างอ็อบเจกต์ขณะโปรแกรมทำงาน
+- เมื่อต้องการล้างปัญหาหน่วยความจำรั่วไหล (Memory Leak) ก่อนส่งมอบตัวโปรแกรมจริง</p>
+                            </div>
+                            <div class="info-block">
+                                <h4>Gemini Model Recommendation / คำแนะนำโมเดล Gemini</h4>
+                                <p>- **Gemini 1.5 Pro / Gemini 2.0 Pro**: Highly recommended for parsing GDB call stacks, analyzing heaptrc leak tracebacks, and solving complex race conditions.
+- **Gemini 1.5 Flash / Gemini 2.0 Flash**: Suitable for generating simple logging statements or diagnostic wrappers.</p>
+                            </div>
+                            <div class="info-block prompt-block">
+                                <h4>Prompting Guidelines / ตัวอย่างสคริปต์คำถามนำร่อง</h4>
+                                <div class="prompt-code">Use this prompt to debug memory leaks in FPC:
+
+Explain how to enable heaptrc memory leak detection in Free Pascal.
+Show how to read a heaptrc log output and trace back to the line of code causing the memory leak.
+Provide tips for solving Access Violations (AV) on Windows.</div>
+                            </div>
+                            <div class="info-block">
+                                <h4>Verification & Validation / วิธีการทดสอบความถูกต้อง</h4>
+                                <p>1. Enable -gh switch in FPC options.
+2. Intentionally leak a class in your test project.
+3. Run the application, exit, and verify that heaptrc prints the leak warning with line numbers. Fix the leak and verify the report is clean.</p>
+                            </div>
+                        </div>
+                        <div class="perf-metrics">
+                            <span class="metric-badge">Memory Usage: <strong>Low (1,500 - 2,500 Tokens)</strong></span>
+                            <span class="metric-badge">Speed Index: <strong>Fastest (Sub-second / 1-2 seconds with Flash)</strong></span>
+                            <span class="metric-badge">Accuracy: <strong>High (Syntax validation checks)</strong></span>
+                        </div>
+                    </article>
+                    <article class="skill-card">
+                        <div class="skill-header">
+                            <h3 class="skill-title">Legacy Code Migration / การย้ายระบบโค้ดดั้งเดิม</h3>
+                        </div>
+                        <p class="skill-desc">Migrating legacy Delphi VCL and Turbo Pascal code to modern Lazarus LCL and Free Pascal, using compatibility compiler directives and conversion tools. / การโอนย้ายซอร์สโค้ดจากระบบเก่าอย่าง Delphi VCL หรือ Turbo Pascal มายัง Lazarus LCL และ Free Pascal โดยอาศัยตัวช่วยแปลงโครงสร้างคำสั่ง (VCL-to-LCL Converter) และคำสั่งคอมไพเลอร์ควบคุมโหมดประยุกต์</p>
+                        <div class="info-grid">
+                            <div class="info-block">
+                                <h4>Purpose & When to Use / วัตถุประสงค์และกรณีที่นำไปใช้</h4>
+                                <p><strong>Purpose:</strong> To port Delphi projects (.dpr, .pas, .dfm) to Free Pascal (.lpr, .pas, .lfm) using the automated conversion tools, adapting VCL-specific libraries to LCL, and configuring compiler compatibility modes.
+
+เพื่อเรียนรู้วิธีการนำเข้าและย้ายซอร์สโค้ดโปรเจกต์เดิมของเดลฟายเข้าสู่ Lazarus ปรับแก้การเรียกใช้ฟังก์ชันเฉพาะทางของ VCL ให้สามารถรันร่วมกับ LCL และตั้งค่าชุดคอมไพเลอร์ให้รองรับไวยากรณ์แบบเดิมได้ราบรื่น</p><br>
+                                <p><strong>When to Use:</strong> - When upgrading older Delphi desktop applications to run on modern Windows 64-bit platforms without purchasing Delphi licenses.
+- When cross-compiling a Win32-only Delphi app to also support Linux/macOS using Lazarus's platform abstraction.
+- เมื่อต้องการปรับปรุงระบบเดสก์ท็อปเก่าจาก Delphi VCL ให้สามารถคอมไพล์ทำงานได้บน Windows 64-bit และขยายผลใช้งานได้อย่างเสรี
+- เมื่อต้องการย้ายโค้ดเพื่อเริ่มทำระบบครอสแพลตฟอร์ม (Cross-platform) สำหรับใช้งานบนระบบปฏิบัติการอื่นๆ</p>
+                            </div>
+                            <div class="info-block">
+                                <h4>Gemini Model Recommendation / คำแนะนำโมเดล Gemini</h4>
+                                <p>- **Gemini 1.5 Pro / Gemini 2.0 Pro**: Required to translate platform-specific Win32 VCL handles and map them to cross-platform LCL widgets.
+- **Gemini 1.5 Flash / Gemini 2.0 Flash**: Suitable for mapping standard type changes and simple unit name renames (e.g., Winapi.Windows -> Windows).</p>
+                            </div>
+                            <div class="info-block prompt-block">
+                                <h4>Prompting Guidelines / ตัวอย่างสคริปต์คำถามนำร่อง</h4>
+                                <div class="prompt-code">Use this prompt to migrate Delphi code to Lazarus:
+
+Translate the following Delphi VCL GUI code to Lazarus LCL.
+Explain how to map Win32 message overrides (e.g. WM_PAINT) to cross-platform LCL handlers.
+Provide compiler directives to support compilation in both Delphi and Free Pascal modes.</div>
+                            </div>
+                            <div class="info-block">
+                                <h4>Verification & Validation / วิธีการทดสอบความถูกต้อง</h4>
+                                <p>1. Compile the migrated code using Lazarus IDE converter or manually command line.
+2. Check that the visual controls paint correctly on Windows and event signals trigger properly.</p>
+                            </div>
+                        </div>
+                        <div class="perf-metrics">
+                            <span class="metric-badge">Memory Usage: <strong>Low (1,500 - 2,500 Tokens)</strong></span>
+                            <span class="metric-badge">Speed Index: <strong>Fastest (Sub-second / 1-2 seconds with Flash)</strong></span>
+                            <span class="metric-badge">Accuracy: <strong>High (Syntax validation checks)</strong></span>
+                        </div>
+                    </article>
+                    <article class="skill-card">
+                        <div class="skill-header">
+                            <h3 class="skill-title">FPC Code Optimization / การเพิ่มประสิทธิภาพโค้ด Free Pascal</h3>
+                        </div>
+                        <p class="skill-desc">Tuning Free Pascal Compiler flags, optimizing string assignments, handling allocations efficiently, and using smart linking to build fast and compact Windows applications. / การตั้งค่าความสามารถในการคอมไพล์ของ FPC ปรับแต่งการใช้สายอักขระ (Strings) การจัดการหน่วยความจำ และใช้เทคนิค Smart Linking เพื่อผลิตแอปพลิเคชันที่รันเร็วและมีขนาดไฟล์เล็กกะทัดรัด</p>
+                        <div class="info-grid">
+                            <div class="info-block">
+                                <h4>Purpose & When to Use / วัตถุประสงค์และกรณีที่นำไปใช้</h4>
+                                <p><strong>Purpose:</strong> To optimize Object Pascal applications for speed and size by utilizing compiler optimizations, avoiding expensive heap allocations, and configuring target output options correctly on Windows.
+
+เพื่อพัฒนาแอปพลิเคชันให้เร็วที่สุดและลดขนาดไฟล์ให้เหมาะสมที่สุด โดยใช้ความสามารถในการปรับประสิทธิภาพของคอมไพเลอร์ FPC หลีกเลี่ยงค่าการคำนวณ RAM ที่ฟุ่มเฟือย และปรับขนาดโปรแกรมอย่างถูกวิธี</p><br>
+                                <p><strong>When to Use:</strong> - When preparing the application for deployment/production release.
+- When processing massive string files, parsing large XML/JSON data, or running loops with heavy mathematical equations.
+- When executable file size needs to be minimized for portability.
+- เมื่อเตรียมออกแอปพลิเคชันเวอร์ชันใช้งานจริง (Release / Production version)
+- เมื่อต้องประมวลผลสตริงขนาดใหญ่ อ่านเขียนไฟล์บ่อยครั้ง หรือประมวลผลในลูปที่ทำงานซ้ำสูง
+- เมื่อต้องการบีบอัดให้ตัวไฟล์ติดตั้ง .exe ปลายทางมีขนาดเล็กที่สุด</p>
+                            </div>
+                            <div class="info-block">
+                                <h4>Gemini Model Recommendation / คำแนะนำโมเดล Gemini</h4>
+                                <p>- **Gemini 1.5 Pro / Gemini 2.0 Pro**: Essential for low-level memory optimizations, analyzing assembly output, and tuning heap allocations.
+- **Gemini 1.5 Flash / Gemini 2.0 Flash**: Use for applying basic coding patterns like pre-allocating arrays and avoiding redundant copy operations.</p>
+                            </div>
+                            <div class="info-block prompt-block">
+                                <h4>Prompting Guidelines / ตัวอย่างสคริปต์คำถามนำร่อง</h4>
+                                <div class="prompt-code">Use this prompt to optimize string concatenations and loops:
+
+Write a performance-optimized Object Pascal routine.
+Explain why using TStringBuilder is faster than standard string concatenations in loops.
+Show how to use inlining, compiler flags (-O3), and minimize heap allocations to maximize throughput on Windows.</div>
+                            </div>
+                            <div class="info-block">
+                                <h4>Verification & Validation / วิธีการทดสอบความถูกต้อง</h4>
+                                <p>1. Write a micro-benchmark using TStopwatch (from Diagnostics unit).
+2. Run 100,000 string concatenations comparing standard operators vs TStringBuilder.
+3. Assert that the execution time of TStringBuilder is significantly shorter.</p>
+                            </div>
+                        </div>
+                        <div class="perf-metrics">
+                            <span class="metric-badge">Memory Usage: <strong>Low (1,500 - 2,500 Tokens)</strong></span>
+                            <span class="metric-badge">Speed Index: <strong>Fastest (Sub-second / 1-2 seconds with Flash)</strong></span>
+                            <span class="metric-badge">Accuracy: <strong>High (Syntax validation checks)</strong></span>
+                        </div>
+                    </article>
+                    <article class="skill-card">
+                        <div class="skill-header">
+                            <h3 class="skill-title">Refactoring Pascal Code / การรีแฟกเตอร์โค้ดปาสคาล</h3>
+                        </div>
+                        <p class="skill-desc">Restructuring existing Object Pascal code using Lazarus IDE CodeTools, renaming identifiers safely, and enforcing proper naming conventions (T-prefix, F-prefix, A-prefix). / การปรับปรุงโครงสร้างโค้ดปาสคาลด้วยเครื่องมืออัตโนมัติ CodeTools ใน Lazarus IDE, เปลี่ยนชื่อตัวระบุตัวแปรแบบปลอดภัย และจัดระเบียบตามรูปแบบการตั้งชื่อที่เป็นระบบ (T-prefix, F-prefix, A-prefix)</p>
+                        <div class="info-grid">
+                            <div class="info-block">
+                                <h4>Purpose & When to Use / วัตถุประสงค์และกรณีที่นำไปใช้</h4>
+                                <p><strong>Purpose:</strong> To restructure legacy or poorly written Pascal units into clean, readable, and maintainable classes without altering their runtime behavior.
+
+เพื่อจัดระเบียบหน้าตาของซอร์สโค้ด ย่อยยูนิตที่ใหญ่เกินไป และเปลี่ยนชื่อฟิลด์ต่างๆ ให้สอดคล้องตามมาตรฐานการเขียนโปรแกรมเดลฟาย/ปาสคาล โดยที่การรันโปรแกรมยังทำงานถูกต้องคงเดิม</p><br>
+                                <p><strong>When to Use:</strong> - When cleaning up large monolithic Lazarus forms containing mixed GUI and logic code.
+- When renaming methods or fields that are referenced across multiple forms and visual component layout files (.lfm).
+- When modernizing older Pascal projects.
+- เมื่อต้องการย้ายตรรกะประมวลผลออกจากยูนิตหน้าฟอร์มที่ใหญ่จนแก้ไขยาก
+- เมื่อต้องปรับเปลี่ยนชื่อฟังก์ชันหรือตัวแปรที่จะกระทบไปถึงหลายจุดและไฟล์ควบคุมหน้าจอ (.lfm)
+- เมื่อพยายามปรับจูนโปรแกรมเก่าเพื่อให้อ่านง่ายและทำงานเสถียรกว่าเดิม</p>
+                            </div>
+                            <div class="info-block">
+                                <h4>Gemini Model Recommendation / คำแนะนำโมเดล Gemini</h4>
+                                <p>- **Gemini 1.5 Pro / Gemini 2.0 Pro**: Excellent for major refactoring tasks, migrating raw pointers to generic structures, and reorganizing units.
+- **Gemini 1.5 Flash / Gemini 2.0 Flash**: Great for renaming variables and simple code restructuring.</p>
+                            </div>
+                            <div class="info-block prompt-block">
+                                <h4>Prompting Guidelines / ตัวอย่างสคริปต์คำถามนำร่อง</h4>
+                                <div class="prompt-code">Use this prompt to clean up naming and use modern Pascal conventions:
+
+Refactor this legacy Pascal unit to follow modern Object Pascal syntax.
+Enforce strict naming conventions (T-prefix for classes, private F-fields, const A-parameters).
+Enable {$scopedenums on} for enums and show how to use Generics for list structures instead of raw pointers.</div>
+                            </div>
+                            <div class="info-block">
+                                <h4>Verification & Validation / วิธีการทดสอบความถูกต้อง</h4>
+                                <p>1. Compile the refactored unit using lazbuild to verify zero compiler errors.
+2. Run tests to confirm that all logic functions exactly as before.</p>
+                            </div>
+                        </div>
+                        <div class="perf-metrics">
+                            <span class="metric-badge">Memory Usage: <strong>Low (1,500 - 2,500 Tokens)</strong></span>
+                            <span class="metric-badge">Speed Index: <strong>Fastest (Sub-second / 1-2 seconds with Flash)</strong></span>
+                            <span class="metric-badge">Accuracy: <strong>High (Syntax validation checks)</strong></span>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="category-section" id="devops">
+                <h2 class="category-title">DevOps (การนำส่งซอฟต์แวร์และคอมไพล์อัตโนมัติ)</h2>
+                <div class="skills-grid">
+                    <article class="skill-card">
+                        <div class="skill-header">
+                            <h3 class="skill-title">Build Automation (lazbuild) / การคอมไพล์อัตโนมัติด้วย lazbuild</h3>
+                        </div>
+                        <p class="skill-desc">Automating compilation of Lazarus projects (.lpi) and packages (.lpk) from the command-line using lazbuild.exe for DevOps pipelines and script-based builds. / การจัดสร้างระบบคอมไพล์ซอร์สโค้ดโปรเจกต์และแพ็กเกจแบบอัตโนมัติผ่านบรรทัดคำสั่งด้วยเครื่องมือ lazbuild.exe ในระบบควบคุมการรวมโค้ด (DevOps CI/CD)</p>
+                        <div class="info-grid">
+                            <div class="info-block">
+                                <h4>Purpose & When to Use / วัตถุประสงค์และกรณีที่นำไปใช้</h4>
+                                <p><strong>Purpose:</strong> To compile Lazarus applications without opening the graphical IDE, configuring build targets, selecting build modes, compiling dependencies, and generating release executables dynamically using scripts.
+
+เพื่อคอมไพล์แอปพลิเคชันโดยไม่ต้องเปิดหน้าต่าง GUI ของโปรแกรม Lazarus โดยกำหนดค่าเป้าหมายคอมไพล์ เลือกโหมด รวบรวม Dependencies และสร้างไฟล์โปรแกรมผ่านการสั่งงานด้วยสคริปต์คำสั่ง</p><br>
+                                <p><strong>When to Use:</strong> - When setting up Continuous Integration (CI) server builds (e.g. GitHub Actions, GitLab CI) on Windows runners.
+- When compiling multiple Lazarus projects or packages in a batch script.
+- When generating separate debug and release executable binaries from the same codebase.
+- เมื่อทำการตั้งค่าระบบคอมไพล์โค้ดอัตโนมัติบนเซิร์ฟเวอร์รันเนอร์ (เช่น GitHub Actions บน Windows)
+- เมื่อมีโปรเจกต์หรือแพ็กเกจจำนวนมากและต้องการเขียนสคริปต์แบตช์เพื่อทำการรวมไฟล์แบบรวดเร็ว
+- เมื่อต้องการสร้างไฟล์รุ่นใช้งานต่างรูปแบบ (เช่น Debug/Release) แยกจากโปรเจกต์เดียวกัน</p>
+                            </div>
+                            <div class="info-block">
+                                <h4>Gemini Model Recommendation / คำแนะนำโมเดล Gemini</h4>
+                                <p>- **Gemini 1.5 Flash / Gemini 2.0 Flash**: Highly suited for writing build scripts, command-line arguments mapping, and CI configuration YAMLs.
+- **Gemini 1.5 Pro / Gemini 2.0 Pro**: Recommended for debugging complex compiler configurations and cross-compilation target setups.</p>
+                            </div>
+                            <div class="info-block prompt-block">
+                                <h4>Prompting Guidelines / ตัวอย่างสคริปต์คำถามนำร่อง</h4>
+                                <div class="prompt-code">Use this prompt to automate Lazarus builds:
+
+Write a PowerShell script that uses lazbuild.exe to compile a Lazarus project (.lpi) for both Debug and Release build modes on Windows.
+Parse the output to detect if the build succeeded or failed, and exit with the correct code.</div>
+                            </div>
+                            <div class="info-block">
+                                <h4>Verification & Validation / วิธีการทดสอบความถูกต้อง</h4>
+                                <p>1. Run your build script on Windows.
+2. Confirm that a clean build is executed, output binary is generated in the correct folder, and return code is 0.</p>
+                            </div>
+                        </div>
+                        <div class="perf-metrics">
+                            <span class="metric-badge">Memory Usage: <strong>Low (1,500 - 2,500 Tokens)</strong></span>
+                            <span class="metric-badge">Speed Index: <strong>Fastest (Sub-second / 1-2 seconds with Flash)</strong></span>
+                            <span class="metric-badge">Accuracy: <strong>High (Syntax validation checks)</strong></span>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="category-section" id="documentation">
+                <h2 class="category-title">Documentation (การทำเอกสารประกอบ)</h2>
+                <div class="skills-grid">
+                    <article class="skill-card">
+                        <div class="skill-header">
+                            <h3 class="skill-title">API Documenting (FPDoc) / การจัดทำเอกสารด้วย FPDoc</h3>
+                        </div>
+                        <p class="skill-desc">Generating API help files and documentation in HTML and CHM formats from Free Pascal source code comments and FPDoc XML files. / การผลิตคู่มือและเอกสารประกอบซอฟต์แวร์ API ในรูปแบบหน้าเว็บ HTML หรือแฟ้ม CHM จากซอร์สโค้ดและชุดโครงสร้าง XML ของ FPDoc ใน Free Pascal</p>
+                        <div class="info-grid">
+                            <div class="info-block">
+                                <h4>Purpose & When to Use / วัตถุประสงค์และกรณีที่นำไปใช้</h4>
+                                <p><strong>Purpose:</strong> To document Pascal classes, properties, methods, and types using the native Free Pascal documentation tool (FPDoc). This separates documentation text from source code units and integrates context-sensitive help (F1) into the Lazarus IDE.
+
+เพื่อสร้างเอกสารแนะนำคลาส เมธอด และฟิลด์ต่างๆ ของโปรแกรมผ่านระบบ FPDoc ซึ่งแยกเนื้อหาอธิบายออกจากยูนิตซอร์สโค้ดหลัก ช่วยให้อ่านโค้ดได้ง่ายและสามารถปุ่ม F1 เพื่อเปิดข้อมูลแนะนำความหมายของคลาสนั้นๆ ได้ทันทีใน IDE</p><br>
+                                <p><strong>When to Use:</strong> - When developing shared Lazarus packages (.lpk) or libraries for other developers.
+- When creating developer-facing API reference manuals for a Pascal codebase.
+- When designing offline help systems (.chm) to bundle with Windows applications.
+- เมื่อต้องการสร้างแพ็กเกจ (.lpk) หรือแจกจ่ายไลบรารีปาสคาลให้โปรแกรมเมอร์ท่านอื่นร่วมใช้งาน
+- เมื่อต้องการสร้างคู่มืออธิบายคลาสการทำงานต่างๆ (API Reference Manual)
+- เมื่อเขียนคู่มือวิธีใช้งานแบบออฟไลน์ (.chm) เพื่อส่งมอบไปพร้อมโปรแกรมเดสก์ท็อป</p>
+                            </div>
+                            <div class="info-block">
+                                <h4>Gemini Model Recommendation / คำแนะนำโมเดล Gemini</h4>
+                                <p>- **Gemini 1.5 Flash / Gemini 2.0 Flash**: Recommended because generating documentation blocks is highly routine and cost-sensitive.
+- **Gemini 1.5 Pro / Gemini 2.0 Pro**: Use if you need to set up complex build rules for generating multi-format API books (CHM, HTML, PDF).</p>
+                            </div>
+                            <div class="info-block prompt-block">
+                                <h4>Prompting Guidelines / ตัวอย่างสคริปต์คำถามนำร่อง</h4>
+                                <div class="prompt-code">Use this prompt to generate API documentation:
+
+Generate FPDoc XML node tags for the following Object Pascal class interface.
+Provide element descriptions for all methods, properties, and parameters.</div>
+                            </div>
+                            <div class="info-block">
+                                <h4>Verification & Validation / วิธีการทดสอบความถูกต้อง</h4>
+                                <p>1. Run the makeskel tool on your unit.
+2. Fill in the XML documentation tags.
+3. Generate HTML documentation using fpdoc and verify that the methods and parameters are documented correctly in the web page.</p>
+                            </div>
+                        </div>
+                        <div class="perf-metrics">
+                            <span class="metric-badge">Memory Usage: <strong>Low (1,500 - 2,500 Tokens)</strong></span>
+                            <span class="metric-badge">Speed Index: <strong>Fastest (Sub-second / 1-2 seconds with Flash)</strong></span>
+                            <span class="metric-badge">Accuracy: <strong>High (Syntax validation checks)</strong></span>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="category-section" id="security">
+                <h2 class="category-title">Security (ความปลอดภัย)</h2>
+                <div class="skills-grid">
+                    <article class="skill-card">
+                        <div class="skill-header">
+                            <h3 class="skill-title">Secure Coding / การเขียนโค้ดอย่างปลอดภัย</h3>
+                        </div>
+                        <p class="skill-desc">Enforcing memory safety, bounds checking, preventing SQL injection, and encrypting sensitive user credentials on Windows using the DPAPI (Data Protection API). / การเพิ่มความปลอดภัยในการจัดการหน่วยความจำ การตรวจสอบขอบเขตข้อมูล ป้องกันช่องโหว่ SQL Injection และการเข้ารหัสลับรหัสผ่าน/ข้อมูลสำคัญบนระบบ Windows ด้วยฟังก์ชัน DPAPI</p>
+                        <div class="info-grid">
+                            <div class="info-block">
+                                <h4>Purpose & When to Use / วัตถุประสงค์และกรณีที่นำไปใช้</h4>
+                                <p><strong>Purpose:</strong> To write highly secure Object Pascal programs on Windows by leveraging compiler security switches, validating user input bounds, avoiding SQL Injection, and protecting secrets in memory and local storage.
+
+เพื่อพัฒนาซอฟต์แวร์ภาษาปาสคาลที่ปราศจากช่องโหว่ทางระบบความปลอดภัย ป้องกันปัญหาเขียนทับบัฟเฟอร์ในแรม ปิดช่องโหว่การถูกเจาะฐานข้อมูล และรู้วิธีเก็บรักษาคีย์หรือความลับของผู้ใช้ในระดับ OS บนวินโดวส์</p><br>
+                                <p><strong>When to Use:</strong> - When building network-connected desktop clients or service processes.
+- When saving sensitive database connection strings, passwords, or user API keys locally on Windows.
+- When writing files or network parsers that deal with untrusted raw byte buffers.
+- เมื่อสร้างแอปพลิเคชันที่ต่อเน็ตเวิร์กหรือทำงานบนระบบคลาวด์ร่วมกับผู้อื่น
+- เมื่อต้องการบันทึกรหัสผ่าน คอนเนกชันสตริงของฐานข้อมูล หรือ API Key ลงเครื่องอย่างปลอดภัย
+- เมื่อเขียนฟังก์ชันแปลงไฟล์หรืออ่านแพ็กเก็ตเน็ตเวิร์กที่เป็นไบต์ดิบ (Raw Bytes)</p>
+                            </div>
+                            <div class="info-block">
+                                <h4>Gemini Model Recommendation / คำแนะนำโมเดล Gemini</h4>
+                                <p>- **Gemini 1.5 Pro / Gemini 2.0 Pro**: Highly recommended. Security engineering requires deep reasoning to prevent subtle bugs in memory cleanups and crypto algorithms.
+- **Gemini 1.5 Flash / Gemini 2.0 Flash**: Use for generating basic string sanitizers or input validation checks.</p>
+                            </div>
+                            <div class="info-block prompt-block">
+                                <h4>Prompting Guidelines / ตัวอย่างสคริปต์คำถามนำร่อง</h4>
+                                <div class="prompt-code">Use this prompt to write secure code:
+
+Write a secure Object Pascal function that encrypts sensitive user data on Windows using CryptProtectData (DPAPI).
+Ensure that:
+1. Memory buffers containing keys are zeroed out after use using FillChar.
+2. String parameters are handled securely to prevent buffer overflows.</div>
+                            </div>
+                            <div class="info-block">
+                                <h4>Verification & Validation / วิธีการทดสอบความถูกต้อง</h4>
+                                <p>1. Run a test where sensitive strings are encrypted and then decrypted. Assert that they match.
+2. Verify that the memory buffer containing the key is overwritten (using FillChar) immediately after calling DPAPI.</p>
+                            </div>
+                        </div>
+                        <div class="perf-metrics">
+                            <span class="metric-badge">Memory Usage: <strong>Medium (3,000 - 5,000 Tokens)</strong></span>
+                            <span class="metric-badge">Speed Index: <strong>Medium (Reasoning required, 3-5 seconds)</strong></span>
+                            <span class="metric-badge">Accuracy: <strong>Highest (Using Gemini 1.5/2.0 Pro)</strong></span>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="category-section" id="testing">
+                <h2 class="category-title">Testing (การทดสอบ)</h2>
+                <div class="skills-grid">
+                    <article class="skill-card">
+                        <div class="skill-header">
+                            <h3 class="skill-title">Unit Testing (FPCUnit) / การทำยูนิตเทสด้วย FPCUnit</h3>
+                        </div>
+                        <p class="skill-desc">Designing and executing automated unit tests in Free Pascal using the FPCUnit testing framework and running tests via console or GUI runners. / การออกแบบและเขียนโปรแกรมชุดทดสอบความถูกต้องของซอร์สโค้ดในระดับยูนิต (Unit Test) ด้วยโครงสร้าง FPCUnit และควบคุมการทดสอบผ่านทางหน้าต่าง GUI หรือทาง Console</p>
+                        <div class="info-grid">
+                            <div class="info-block">
+                                <h4>Purpose & When to Use / วัตถุประสงค์และกรณีที่นำไปใช้</h4>
+                                <p><strong>Purpose:</strong> To master unit testing using FPCUnit (the native testing framework of Free Pascal, modeled after JUnit/DUnit). This covers creating test cases, executing assertions, managing setup/teardown phases, and configuring runners for automation.
+
+เพื่อศึกษาวิธีเขียนยูนิตเทสผ่านเครื่องมือมาตรฐาน FPCUnit เรียนรู้การตั้งค่าคลาสทดสอบ (TTestCase) การสืบทอดเมธอดใช้งาน ค้นหาสิ่งผิดปกติด้วยการใช้ assertions และสร้างตัวรันผลเพื่อใช้งานร่วมกับระบบทดสอบอัตโนมัติ</p><br>
+                                <p><strong>When to Use:</strong> - When practicing Test-Driven Development (TDD) in Pascal.
+- When validating math libraries, algorithms, utility units, and business logic before production compile.
+- When configuring regression testing pipelines in a continuous integration environment.
+- เมื่อต้องการเขียนโปรแกรมแบบ Test-Driven Development (TDD) ด้วยภาษาปาสคาล
+- เมื่อต้องการทดสอบความถูกต้องของคลาสคำนวณ ตรรกะงานระบบ หรือคลาสคำสั่งหลักก่อนนำไปใช้
+- เมื่อจัดตั้งขั้นตอนตรวจสอบย้อนกลับ (Regression Testing) ในระบบ CI/CD</p>
+                            </div>
+                            <div class="info-block">
+                                <h4>Gemini Model Recommendation / คำแนะนำโมเดล Gemini</h4>
+                                <p>- **Gemini 1.5 Flash / Gemini 2.0 Flash**: Ideal for generating routine unit tests, test structures, and simple assertions.
+- **Gemini 1.5 Pro / Gemini 2.0 Pro**: Recommended for designing complex integration test frameworks or mocking network services.</p>
+                            </div>
+                            <div class="info-block prompt-block">
+                                <h4>Prompting Guidelines / ตัวอย่างสคริปต์คำถามนำร่อง</h4>
+                                <div class="prompt-code">Use this prompt to generate unit tests:
+
+Write an FPCUnit test case unit using {$mode objfpc}{$H+}.
+Define a test class inheriting from TTestCase with Setup, TearDown, and test methods using assertions (AssertEquals, AssertNotNull).</div>
+                            </div>
+                            <div class="info-block">
+                                <h4>Verification & Validation / วิธีการทดสอบความถูกต้อง</h4>
+                                <p>1. Run the test suite via the Lazarus console test runner.
+2. Verify that it outputs test status correctly, returning a non-zero exit code if any test fails.</p>
+                            </div>
+                        </div>
+                        <div class="perf-metrics">
+                            <span class="metric-badge">Memory Usage: <strong>Low (1,500 - 2,500 Tokens)</strong></span>
+                            <span class="metric-badge">Speed Index: <strong>Fastest (Sub-second / 1-2 seconds with Flash)</strong></span>
+                            <span class="metric-badge">Accuracy: <strong>High (Syntax validation checks)</strong></span>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+        </main>
+
+        <footer>
+            <p>© 2026 Lazarus & Free Pascal Skills Library Optimization Project. Powered by Google Gemini & Anti-Gravity.</p>
+            <p style="margin-top: 10px; font-size: 0.8rem; opacity: 0.7;">Report Generated Automatically from active skills Markdown specifications.</p>
+        </footer>
+    </div>
+</body>
+</html>

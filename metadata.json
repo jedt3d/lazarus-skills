@@ -1,0 +1,140 @@
+[
+  {
+    "id": "AI_API_Integration",
+    "name": "AI API Integration / การเชื่อมต่อบริการ AI",
+    "category": "ai_engineering",
+    "tags": ["ai", "ollama", "openai", "gemini", "rest", "http", "json", "pascal"]
+  },
+  {
+    "id": "Clean_Architecture_Pascal",
+    "name": "Clean Architecture / สถาปัตยกรรมแบบคลีน",
+    "category": "architecture",
+    "tags": ["clean", "architecture", "solid", "layers", "decoupling", "dependency-injection", "pascal"]
+  },
+  {
+    "id": "Design_Patterns_Pascal",
+    "name": "Design Patterns / ดีไซน์แพทเทิร์น",
+    "category": "architecture",
+    "tags": ["gof", "design", "patterns", "singleton", "observer", "strategy", "pascal"]
+  },
+  {
+    "id": "Modular_Architecture_Pascal",
+    "name": "Modular Architecture / สถาปัตยกรรมแบบโมดูล",
+    "category": "architecture",
+    "tags": ["modular", "packages", "units", "lpk", "circular-dependency", "pascal"]
+  },
+  {
+    "id": "Database_Integration_SQLdb",
+    "name": "Database Integration (SQLdb) / การเชื่อมต่อฐานข้อมูล",
+    "category": "backend",
+    "tags": ["database", "sqlite", "sqldb", "sql", "transactions", "parameters", "crud", "pascal"]
+  },
+  {
+    "id": "Windows_Services_Daemon",
+    "name": "Windows Services (Daemon) / การพัฒนาวินโดวส์เซอร์วิส",
+    "category": "backend",
+    "tags": ["service", "windows", "daemon", "mapper", "background", "pascal"]
+  },
+  {
+    "id": "REST_API_Server",
+    "name": "REST API Server / การสร้าง REST API",
+    "category": "backend",
+    "tags": ["rest", "api", "server", "http", "fpweb", "json", "routing", "pascal"]
+  },
+  {
+    "id": "LCL_Fundamentals",
+    "name": "LCL Fundamentals / พื้นฐาน LCL",
+    "category": "frontend",
+    "tags": ["lcl", "gui", "forms", "lifecycle", "dpi", "scaling", "resources", "pascal"]
+  },
+  {
+    "id": "Custom_Component_Development",
+    "name": "Custom Component Development / การพัฒนาคอมโพเนนต์",
+    "category": "frontend",
+    "tags": ["components", "custom", "controls", "palette", "packages", "published", "pascal"]
+  },
+  {
+    "id": "Responsive_Desktop_UI",
+    "name": "Responsive Desktop UI / การออกแบบ UI ที่ยืดหยุ่น",
+    "category": "frontend",
+    "tags": ["layout", "responsive", "anchors", "align", "flowpanel", "gridpanel", "pascal"]
+  },
+  {
+    "id": "Debugging_Diagnostics_GDB_FpDebug",
+    "name": "Debugging & Diagnostics / การดีบักและตรวจวิเคราะห์",
+    "category": "code_management",
+    "tags": ["debugging", "diagnostics", "fpdebug", "gdb", "breakpoints", "watches", "heaptrc", "leaks", "pascal"]
+  },
+  {
+    "id": "Optimization_Performance_FPC",
+    "name": "Optimization & Performance / การปรับแต่งประสิทธิภาพ",
+    "category": "code_management",
+    "tags": ["optimization", "performance", "compiler", "release", "strings", "smart-linking", "pascal"]
+  },
+  {
+    "id": "Refactoring_Pascal_Code",
+    "name": "Refactoring Pascal Code / การรีแฟกเตอร์โค้ดปาสคาล",
+    "category": "code_management",
+    "tags": ["refactoring", "codetools", "naming", "conventions", "rename", "pascal"]
+  },
+  {
+    "id": "Legacy_Code_Migration",
+    "name": "Legacy Code Migration / การย้ายระบบโค้ดดั้งเดิม",
+    "category": "code_management",
+    "tags": ["migration", "delphi", "vcl", "compatibility", "porting", "win32", "pascal"]
+  },
+  {
+    "id": "Build_Automation_Lazbuild",
+    "name": "Build Automation (lazbuild) / การคอมไพล์อัตโนมัติ",
+    "category": "devops",
+    "tags": ["build", "automation", "lazbuild", "cli", "ci-cd", "scripting", "pascal"]
+  },
+  {
+    "id": "Documenting_FPDoc",
+    "name": "API Documenting (FPDoc) / การสร้างเอกสารด้วย FPDoc",
+    "category": "documentation",
+    "tags": ["documentation", "fpdoc", "makeskel", "xml", "chm", "html", "help", "pascal"]
+  },
+  {
+    "id": "Secure_Coding_Pascal",
+    "name": "Secure Coding / การเขียนโค้ดอย่างปลอดภัย",
+    "category": "security",
+    "tags": ["security", "secure", "coding", "overflows", "bounds-checking", "dpapi", "pascal"]
+  },
+  {
+    "id": "Unit_Testing_FPCUnit",
+    "name": "Unit Testing (FPCUnit) / การทำยูนิตเทส",
+    "category": "testing",
+    "tags": ["testing", "unit-test", "fpcunit", "assertions", "tdd", "ci-cd", "pascal"]
+  },
+  {
+    "id": "SOLID_Design_Pascal",
+    "name": "SOLID Design Principles / หลักการออกแบบ SOLID",
+    "category": "architecture",
+    "tags": ["solid", "design-principles", "interfaces", "decoupling", "dependency-inversion", "pascal"]
+  },
+  {
+    "id": "Domain_Driven_Design_Pascal",
+    "name": "Domain-Driven Design / การออกแบบโดยขับเคลื่อนด้วยโดเมน",
+    "category": "architecture",
+    "tags": ["ddd", "domain-driven-design", "aggregates", "entities", "value-objects", "records", "pascal"]
+  },
+  {
+    "id": "MVC_MVVM_Pascal",
+    "name": "MVC & MVVM Patterns / รูปแบบ MVC และ MVVM",
+    "category": "architecture",
+    "tags": ["mvc", "mvvm", "ui-patterns", "decoupling", "observer", "pascal"]
+  },
+  {
+    "id": "ORM_mORMot_Pascal",
+    "name": "Object-Relational Mapping (ORM) / การทำ ORM",
+    "category": "backend",
+    "tags": ["orm", "mormot", "rtti", "persistence", "database-agnostic", "pascal"]
+  },
+  {
+    "id": "SOA_REST_Migration",
+    "name": "SOA & SOAP-to-REST / สถาปัตยกรรมแบบบริการและการย้ายระบบ",
+    "category": "backend",
+    "tags": ["soa", "soap", "rest", "json", "api", "migration", "pascal"]
+  }
+]
