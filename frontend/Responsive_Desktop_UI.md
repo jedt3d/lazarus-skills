@@ -85,13 +85,19 @@ For dashboards, calculator-like grids, or wrap-around command panels:
 ## Constraints / ข้อจำกัด
 - **Alignment Conflicts**: Do not set `Align` and `Anchors` simultaneously on the same control, as this will lead to conflicting placement calculations and glitchy display logic.
 - **Minimum Size Constraint**: Always set `Constraints.MinHeight` and `Constraints.MinWidth` on your form. This prevents users from shrinking the window to a tiny size where UI controls overlay and become unusable.
-- **Handle Recreation**: Avoid modifying anchors dynamically in deep nested loops as it forces LCL to compute positions repeatedly. Wrap modifications inside `DisableAlign` and `EnableAlign`:
+- **ChangeBounds Infinite Loops / ปัญหาวงจรรันขยายขนาดไม่สิ้นสุด**: Setting bounds (via `SetBounds`) on controls that have `AutoSize := True` (e.g. `TLabel`) inside a custom layout engine can lead to a `ChangeBounds loop detected` crash. The control fights the layout manager's size and resizes itself back, triggering infinite loops. Always set `AutoSize := False` on controls whose sizes are managed by a layout container.
+- **Handle Recreation & Bulk Setup / การจัดเรียงซ้อนระหว่างเริ่มระบบ**: Avoid modifying layout properties or parent bindings dynamically in nested loops, as it triggers repeated alignments. Wrap all bulk creation and positioning blocks inside `DisableAlign` and `EnableAlign` on the parent layout control, and configure all control properties *before* setting their `Parent`:
   ```pascal
-  Self.DisableAlign;
+  ParentLayout.DisableAlign;
   try
-    // Batch layout modifications here
+    MyLabel := TLabel.Create(Self);
+    MyLabel.Caption := 'Click';
+    MyLabel.AutoSize := False;
+    MyLabel.Parent := ParentLayout; // Set Parent LAST!
+    
+    // Set layout constraints
   finally
-    Self.EnableAlign;
+    ParentLayout.EnableAlign; // Align exactly once!
   end;
   ```
 

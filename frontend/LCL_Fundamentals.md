@@ -22,6 +22,9 @@ To master the core principles of LCL (the UI framework of Lazarus), including ap
 ### 1. Application Entry Point (.lpr) / ไฟล์ทางเข้าหลักโปรแกรม
 A standard LCL application starts in the `.lpr` file, compiling resources and initializing the UI engine.
 
+> [!WARNING]
+> **Namespace Collision Warning / ระวังชื่อชนกัน**: The program name in the `.lpr` file (e.g., `program MyForm;`) must NOT match any global form variable name (e.g., `var MyForm: TMyForm;`) inside your units. Pascal shares a global namespace for modules and variables, and a collision will lead to a syntax compile error. Rename the program to `program MyFormApp;` or similar.
+
 ```pascal
 program MyLCLApp;
 
@@ -116,7 +119,12 @@ end.
 
 ### 3. Visual Layout Resource (.lfm) / ทรัพยากรไฟล์เลย์เอาต์
 LCL forms store visual designs in `.lfm` files, which are compiled into the binary. Do not modify `.lfm` directly unless fixing corrupt settings.
-example of a simple button layout inside `uMainForm.lfm`:
+
+*   **Form Designer Integration / การเชื่อมกับเครื่องมือออกแบบ**: Lazarus links the `.pas` code file and `.lfm` visual resource file using the `{$R *.lfm}` directive inside the `implementation` section of the unit. This links them in the IDE, allowing developers to press **F12** to toggle instantly between the code editor and the visual Form Designer.
+*   **Form Class Declaration Order / ลำดับการประกาศคลาสฟอร์ม**: The Lazarus IDE CodeTools parser matches the `.lfm` resource with the **first class declaration** it encounters in the `type` block of the interface section. If a helper class (e.g., `TEmployee = class`) is declared *before* the form class (e.g., `TEmployeeForm = class(TForm)`), the Form Designer will fail to load, throwing LFM errors claiming components are not published or class not found. Always place the `TForm` descendant class first. Use forward declarations (`type THelperClass = class;`) if the form class needs to reference the helper class.
+*   **Pure Code Forms / ข้อจำกัดการเขียน GUI ด้วยโค้ดอย่างเดียว**: If you write a form programmatically in code without a `.lfm` file, Lazarus will not be able to open it in the Form Designer. To maintain standard Lazarus IDE visual editor capabilities, always keep the `.pas` and `.lfm` pair together.
+
+Example of a simple button layout inside `uMainForm.lfm`:
 ```
 object MainForm: TMainForm
   Left = 320

@@ -60,6 +60,12 @@
     "tags": ["layout", "responsive", "anchors", "align", "flowpanel", "gridpanel", "pascal"]
   },
   {
+    "id": "Lazarus_Layout_Management",
+    "name": "Lazarus Layout Management / การจัดการเลย์เอาต์หน้าจอใน Lazarus",
+    "category": "frontend",
+    "tags": ["layout", "responsive", "anchors", "aligncontrols", "changebounds", "lfm", "pascal"]
+  },
+  {
     "id": "Debugging_Diagnostics_GDB_FpDebug",
     "name": "Debugging & Diagnostics / การดีบักและตรวจวิเคราะห์",
     "category": "code_management",

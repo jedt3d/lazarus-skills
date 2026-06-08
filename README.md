@@ -34,6 +34,7 @@ Welcome to the **Lazarus IDE & Free Pascal Compiler (FPC)** skills library for W
 * [LCL Fundamentals / พื้นฐาน Lazarus Component Library](file:///c:/Users/sjedt/LazarusFPC/lazarus-skills/frontend/LCL_Fundamentals.md) - โครงสร้าง Form, Application Lifecycle และการจัดการ High-DPI (Scaling)
 * [Custom Component Development / การพัฒนาคอมโพเนนต์ขึ้นใช้เอง](file:///c:/Users/sjedt/LazarusFPC/lazarus-skills/frontend/Custom_Component_Development.md) - วิธีสร้างแพ็กเกจ (.lpk), ลงทะเบียนคอมโพเนนต์ และติดตั้งเข้าสู่ IDE
 * [Responsive Desktop UI / การออกแบบ UI ที่ยืดหยุ่น](file:///c:/Users/sjedt/LazarusFPC/lazarus-skills/frontend/Responsive_Desktop_UI.md) - การใช้ Anchors, Alignments และ Layout managers เพื่อรองรับหน้าจอทุกขนาด
+* [Lazarus Layout Management / การจัดการเลย์เอาต์หน้าจอใน Lazarus](file:///c:/Users/sjedt/LazarusFPC/lazarus-skills/frontend/Lazarus_Layout_Management.md) - การออกแบบตัวจัดการเลย์เอาต์ การแก้ปัญหาการจัดขนาดหน้าจอวนซ้ำ และการซิงค์ไฟล์คู่ออกแบบ .pas/.lfm
 
 ### 📦 Code Management (การบริหารจัดการโค้ด)
 * [Debugging & Diagnostics / การดีบักและตรวจวิเคราะห์](file:///c:/Users/sjedt/LazarusFPC/lazarus-skills/code_management/Debugging_Diagnostics_GDB_FpDebug.md) - การใช้ FpDebug, GDB, การดักจับหน่วยความจำรั่วไหลด้วย heaptrc
